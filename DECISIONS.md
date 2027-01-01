@@ -1,0 +1,68 @@
+# Architecture and Build Decisions
+
+## Index
+
+- ADR-001: Multi-architecture runtime and musl ABI verification
+
+## ADR-001: Multi-architecture runtime and musl ABI verification
+
+Date: 2027-01-01
+
+Status: Accepted
+
+### Context
+
+Muesli retains the musl configure and Make build system and aims to produce
+usable static and dynamic libc artifacts for multiple Linux architectures.
+Compilation alone does not verify that an architecture-specific loader starts
+applications or that applications built with the corresponding musl release
+can use the resulting libc.
+
+### Decision
+
+GitHub Actions runs CI targets on Ubuntu 26.04, except for MIPS little-endian,
+which uses Ubuntu 24.04 for its GNU cross compiler. Each target builds with its
+GNU cross compiler and executes an application under QEMU user mode. The
+compatibility application and a runtime-loaded shared object are built with
+the official musl 1.2.6 release as a pinned ABI reference, independently of
+the Muesli project `VERSION`. The test is launched through the
+Muesli-installed musl-compatible ELF interpreter and checks libc calls,
+pthread/TLS behavior, dynamic loading, and the traditional DES `crypt` result.
+
+Actions dependencies use explicit version tags rather than commit hashes.
+
+CI covers x86_64, the i386 ABI at musl's i486 instruction floor, i586, i686,
+ARM soft-float, ARM hard-float, AArch64, MIPS little-endian, PowerPC,
+PowerPC64 little-endian, RISC-V 64, S390X, and m68k. A tagged release is
+published only after every matrix entry passes. Release archives include
+headers, libc libraries, the dynamic-loader path, and checksums.
+
+### Rationale
+
+Using a pinned upstream musl release avoids confusing compiler or header
+incompatibility with Muesli ABI behavior and keeps the compatibility baseline
+independent from Muesli's release number. Ubuntu 24.04 provides the MIPS
+little-endian cross compiler required by that matrix entry. Launching through
+the interpreter path in a staged Muesli root tests the normal dynamic
+execution path rather than merely invoking a compiler or inspecting an ELF
+file. QEMU user mode provides repeatable execution on hosted x86_64 runners.
+
+### Alternatives
+
+- Compile only: rejected because it does not exercise the loader or runtime.
+- Test only native x86_64: rejected because it misses architecture-specific
+  calling conventions, TLS, syscalls, and loader paths.
+- Build upstream musl applications with the Muesli headers and libraries:
+  rejected because that would not independently test applications produced by
+  the original musl release.
+- Add native hardware runners: deferred because they increase maintenance and
+  runner availability requirements.
+
+### Trade-offs and risks
+
+QEMU user mode validates userspace execution, not physical hardware behavior,
+kernel-specific differences, or every optional ABI variant. The matrix is a
+representative set of targets, not every architecture directory in the
+repository. The musl release used for ABI comparison may have security
+advisories; compatibility results are not a security certification. Static
+applications embed their libc and are outside the dynamic-replacement test.

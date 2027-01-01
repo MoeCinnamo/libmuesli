@@ -6,17 +6,11 @@ Muesli libc is a libc project based on musl libc. Its name comes from muesli: di
 
 The source tree is organized around libc responsibilities and architecture-specific implementations. Muesli builds on musl's compact, standards-focused foundation while exploring how libc components can be selected and combined to suit different systems. The current build workflow remains the one provided by this musl-derived source tree; the composability idea is a design direction, not a claim that every component is already exposed as an independently selectable package.
 
-## Build
+## Documentation
 
-Build prerequisites and installation details are documented in [INSTALL](INSTALL). A basic build can be started with:
-
-```sh
-./configure --prefix="$HOME/opt/muesli"
-make
-make install
-```
-
-The configure script accepts compiler and target options for cross-compilation. Review its help with `./configure --help` and choose a suitable target toolchain before building.
+See the [English documentation](docs/en/README.md) for build instructions,
+architecture support, musl application compatibility, development, and
+security notes. Other languages are indexed in [docs/README.md](docs/README.md).
 
 ## License and acknowledgments
 

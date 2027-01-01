@@ -6,17 +6,9 @@ Muesli libc 是一個以 musl libc 為基礎的 libc 專案。Muesli（麥片）
 
 原始碼依 libc 的職責與各架構實作來組織。Muesli 以 musl 精簡、重視標準的基礎為起點，探索如何依不同系統的需求選擇並組合 libc 元件。目前的建置流程仍沿用這份 musl 衍生原始碼樹提供的方式；「可組合」是專案的設計方向，並不表示現階段每個元件都已提供獨立選擇或封裝介面。
 
-## 建置
+## 文件
 
-建置需求與安裝細節請參閱 [INSTALL](INSTALL)。基本建置流程如下：
-
-```sh
-./configure --prefix="$HOME/opt/muesli"
-make
-make install
-```
-
-configure 腳本支援交叉編譯所需的編譯器與目標選項。可執行 `./configure --help` 查看選項，並在建置前選擇適合目標平台的工具鏈。
+建置、架構支援、musl 應用程式相容性、開發與安全說明請參閱[繁體中文文件](docs/zh-TW/README.md)。其他語言版本列於[文件索引](docs/README.md)。
 
 ## 授權與致謝
 

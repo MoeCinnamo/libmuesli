@@ -1,0 +1,213 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+      - main
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-run:
+    name: ${{ matrix.arch }}
+    runs-on: ${{ matrix.runner || 'ubuntu-26.04' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - arch: x86_64
+            packages: gcc
+            triplet: x86_64-linux-gnu
+            cc: gcc
+            ar: ar
+            ranlib: ranlib
+            qemu: qemu-x86_64
+            cpu: ""
+            cflags: ""
+          - arch: i386-i486
+            packages: gcc-i686-linux-gnu
+            triplet: i686-linux-gnu
+            cc: i686-linux-gnu-gcc
+            ar: i686-linux-gnu-ar
+            ranlib: i686-linux-gnu-ranlib
+            qemu: qemu-i386
+            cpu: 486
+            cflags: -march=i486
+          - arch: i586
+            packages: gcc-i686-linux-gnu
+            triplet: i686-linux-gnu
+            cc: i686-linux-gnu-gcc
+            ar: i686-linux-gnu-ar
+            ranlib: i686-linux-gnu-ranlib
+            qemu: qemu-i386
+            cpu: pentium
+            cflags: -march=i586
+          - arch: i686
+            packages: gcc-i686-linux-gnu
+            triplet: i686-linux-gnu
+            cc: i686-linux-gnu-gcc
+            ar: i686-linux-gnu-ar
+            ranlib: i686-linux-gnu-ranlib
+            qemu: qemu-i386
+            cpu: pentium3
+            cflags: -march=i686
+          - arch: arm
+            packages: gcc-arm-linux-gnueabi
+            triplet: arm-linux-gnueabi
+            cc: arm-linux-gnueabi-gcc
+            ar: arm-linux-gnueabi-ar
+            ranlib: arm-linux-gnueabi-ranlib
+            qemu: qemu-arm
+            cpu: cortex-a15
+            cflags: ""
+          - arch: armhf
+            packages: gcc-arm-linux-gnueabihf
+            triplet: arm-linux-gnueabihf
+            cc: arm-linux-gnueabihf-gcc
+            ar: arm-linux-gnueabihf-ar
+            ranlib: arm-linux-gnueabihf-ranlib
+            qemu: qemu-arm
+            cpu: cortex-a15
+            cflags: ""
+          - arch: aarch64
+            packages: gcc-aarch64-linux-gnu
+            triplet: aarch64-linux-gnu
+            cc: aarch64-linux-gnu-gcc
+            ar: aarch64-linux-gnu-ar
+            ranlib: aarch64-linux-gnu-ranlib
+            qemu: qemu-aarch64
+            cpu: ""
+            cflags: ""
+          - arch: mipsel
+            runner: ubuntu-24.04
+            packages: gcc-mipsel-linux-gnu
+            triplet: mipsel-linux-gnu
+            cc: mipsel-linux-gnu-gcc
+            ar: mipsel-linux-gnu-ar
+            ranlib: mipsel-linux-gnu-ranlib
+            qemu: qemu-mipsel
+            cpu: ""
+            cflags: ""
+          - arch: powerpc
+            packages: gcc-powerpc-linux-gnu
+            triplet: powerpc-linux-gnu
+            cc: powerpc-linux-gnu-gcc
+            ar: powerpc-linux-gnu-ar
+            ranlib: powerpc-linux-gnu-ranlib
+            qemu: qemu-ppc
+            cpu: ""
+            cflags: ""
+          - arch: powerpc64le
+            packages: gcc-powerpc64le-linux-gnu
+            triplet: powerpc64le-linux-gnu
+            cc: powerpc64le-linux-gnu-gcc
+            ar: powerpc64le-linux-gnu-ar
+            ranlib: powerpc64le-linux-gnu-ranlib
+            qemu: qemu-ppc64le
+            cpu: ""
+            cflags: ""
+          - arch: riscv64
+            packages: gcc-riscv64-linux-gnu
+            triplet: riscv64-linux-gnu
+            cc: riscv64-linux-gnu-gcc
+            ar: riscv64-linux-gnu-ar
+            ranlib: riscv64-linux-gnu-ranlib
+            qemu: qemu-riscv64
+            cpu: ""
+            cflags: ""
+          - arch: s390x
+            packages: gcc-s390x-linux-gnu
+            triplet: s390x-linux-gnu
+            cc: s390x-linux-gnu-gcc
+            ar: s390x-linux-gnu-ar
+            ranlib: s390x-linux-gnu-ranlib
+            qemu: qemu-s390x
+            cpu: ""
+            cflags: ""
+          - arch: m68k
+            packages: gcc-m68k-linux-gnu
+            triplet: m68k-linux-gnu
+            cc: m68k-linux-gnu-gcc
+            ar: m68k-linux-gnu-ar
+            ranlib: m68k-linux-gnu-ranlib
+            qemu: qemu-m68k
+            cpu: ""
+            cflags: ""
+
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - name: Install compiler and emulator
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y \
+            build-essential binutils curl gnupg qemu-user \
+            ${{ matrix.packages }}
+
+      - name: Build Muesli and run musl ABI compatibility test
+        env:
+          TARGET_TRIPLET: ${{ matrix.triplet }}
+          TARGET_CC: ${{ matrix.cc }}
+          TARGET_AR: ${{ matrix.ar }}
+          TARGET_RANLIB: ${{ matrix.ranlib }}
+          TARGET_QEMU: ${{ matrix.qemu }}
+          TARGET_QEMU_CPU: ${{ matrix.cpu }}
+          TARGET_CFLAGS: ${{ matrix.cflags }}
+          PACKAGE_OUTPUT: ${{ runner.temp }}/muesli-${{ matrix.arch }}.tar.gz
+        run: sh scripts/tests/run-musl-compat.sh
+
+      - name: Upload architecture package
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: muesli-${{ matrix.arch }}
+          path: ${{ runner.temp }}/muesli-${{ matrix.arch }}.tar.gz
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    name: Publish release packages
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build-and-run
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - name: Check tag and source version
+        run: |
+          test "$GITHUB_REF_NAME" = "v$(tr -d '\r\n' < VERSION)"
+
+      - name: Download architecture packages
+        uses: actions/download-artifact@v8.0.2
+        with:
+          pattern: muesli-*
+          path: ${{ runner.temp }}/release
+          merge-multiple: true
+
+      - name: Generate checksums
+        working-directory: ${{ runner.temp }}/release
+        run: sha256sum muesli-*.tar.gz > SHA256SUMS
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          publish_release() {
+            gh release create "$GITHUB_REF_NAME" \
+              "$RUNNER_TEMP"/release/muesli-*.tar.gz \
+              "$RUNNER_TEMP"/release/SHA256SUMS \
+              "$@"
+          }
+
+          case "$GITHUB_REF_NAME" in
+            *-*) publish_release --verify-tag --generate-notes --prerelease ;;
+            *) publish_release --verify-tag --generate-notes ;;
+          esac

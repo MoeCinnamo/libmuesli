@@ -1,0 +1,32 @@
+# 源码布局与架构
+
+Muesli 目前保留 musl 的源码组织和构建系统。目录整理采取渐进方式，以继续支持现有 musl 构建流程和各架构代码。
+
+## 主要目录
+
+| 路径 | 职责 |
+| --- | --- |
+| `src/` | 按 API 领域组织的 libc 实现 |
+| `internal/libc/` | 迁入此处的部分 libc 私有头文件和实现 |
+| `arch/<arch>/` | 系统调用、ABI、类型、汇编和架构配置 |
+| `arch/generic/` | 与架构无关的底层定义 |
+| `include/` | 安装供外部使用的 libc 公共头文件 |
+| `crt/` | 可执行文件和共享对象的启动对象 |
+| `ldso/` | 动态链接器实现 |
+| `compat/` | 构建使用的兼容代码 |
+| `tools/` | configure、构建辅助程序和脚本 |
+| `build/` | 生成的对象、库和 `libmuesli` 别名 |
+
+`build/` 是生成目录。公共头文件位于 `include/`；`internal/` 中的私有实现头文件不是外部 API。
+
+## 架构目标
+
+configure 脚本识别 `arch/` 中对应的架构系列：x86_64、x32、i386、ARM、AArch64、LoongArch64、m68k、MIPS、MIPS64、MIPS n32、MicroBlaze、OpenRISC、PowerPC、PowerPC64、RISC-V 32/64、SuperH 和 S390X。端序及浮点 ABI 变体由目标编译器和编译选项决定。
+
+CI 运行时矩阵覆盖 x86_64、以 i486 指令下限构建的 i386 ABI、i586、i686、ARM 软浮点、ARM 硬浮点、AArch64、MIPS 小端、PowerPC、PowerPC64 小端、RISC-V 64、S390X 和 m68k。其他已识别目标可以交叉编译，但目前不宣称它们已由此矩阵进行运行时验证。
+
+`i386` 编译器目标不表示支持 i386 指令集下限：保留的 musl configure 逻辑会选择 i486，因为实现使用了 i386 不具备的原子操作。
+
+## 构建产物
+
+`make` 会生成 `build/libmuesli.a` 和 `build/libmuesli.so`，作为 musl 兼容静态、动态 libc 产物的别名。安装产物保留标准的 `libc.a`、`libc.so`、头文件和 `ld-musl-<arch>.so.1` 加载器路径，供现有 musl 工具链与应用使用。
