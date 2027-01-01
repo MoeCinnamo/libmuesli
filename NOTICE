@@ -1,3 +1,15 @@
+# NOTICE
+
+Muesli libc is based on musl libc. We gratefully acknowledge Rich Felker,
+the musl developers and contributors, and the authors of third-party
+components included in the musl source tree.
+
+The notice below is preserved from musl's original `COPYRIGHT` file. It
+records musl's original license terms, contributor attribution, and
+third-party notices relevant to portions of this source tree.
+
+---
+
 musl as a whole is licensed under the following standard MIT license:
 
 ----------------------------------------------------------------------
