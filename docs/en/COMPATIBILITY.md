@@ -15,9 +15,9 @@ using that Muesli loader.
 
 The test exercises libc allocation and file I/O, time, errno, pthread creation
 and thread-local storage, `dlopen`/`dlsym`, and the legacy DES `crypt` result.
-The workflow currently runs this test for x86_64, i386/i486, i586, i686, ARM,
-ARM hard-float, AArch64, MIPS little-endian, PowerPC, PowerPC64 little-endian,
-RISC-V 64, S390X, and m68k.
+The workflow currently runs this test for x86_64, 32-bit x86 at the i486,
+i586, and i686 instruction baselines, ARM, ARM hard-float, AArch64, MIPS
+little-endian, PowerPC, PowerPC64 little-endian, RISC-V 64, S390X, and m68k.
 The MIPS little-endian job uses Ubuntu 24.04; the other architecture jobs use
 Ubuntu 26.04.
 

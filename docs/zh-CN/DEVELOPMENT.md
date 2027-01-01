@@ -6,13 +6,13 @@
 
 使用 `./configure` 生成 `config.mak`，再通过 GNU Make 构建。修改 C 代码时，先用预期的目标工具链编译，再运行针对性测试。libc 和应用程序的架构选项必须一致。
 
-`tests/compat/` 中的源码组成黑盒测试。运行脚本为 `scripts/tests/run-musl-compat.sh`，需要通过 `TARGET_*` 环境变量提供目标编译器、归档器、ranlib、QEMU 用户态程序和目标三元组。脚本会下载并验证上游 musl 1.2.6 作为固定 ABI 对照基线，构建两种 libc，并通过暂存的 Muesli 加载器运行 musl 编译的程序。GitHub Actions 会为架构矩阵提供这些变量。
+`tests/compat/` 中的源码组成黑盒测试。运行脚本为 `scripts/tests/run-musl-compat.sh`，需要通过 `TARGET_*` 环境变量提供目标编译器、归档器、ranlib、QEMU 用户态程序和目标三元组。脚本会下载并验证上游 musl 1.2.6 作为固定 ABI 对照基线，构建两种 libc，并通过暂存的 Muesli 加载器运行 musl 编译的程序。兼容测试程序和探针会禁用编译器默认的栈保护，避免测试工具链加固引入无关的 `__stack_chk_fail_local` 链接依赖。GitHub Actions 会为架构矩阵提供这些变量。
 
 ## CI 与发布
 
 `.github/workflows/ci.yml` 会在拉取请求、推送到 `master` 以及手动触发时运行。它在架构矩阵中构建静态和动态库、运行 ABI 测试，为每个目标上传暂存包，随后将整合后的架构包和 `SHA256SUMS` 作为工作流产物上传，保留 14 天。MIPS 小端矩阵项使用 Ubuntu 24.04，以提供所需的交叉编译器。GitHub Actions 依赖使用精确版本标签，不使用提交哈希。推送 tag 不会触发 CI。手动触发时必须输入与 `v<VERSION>` 一致且已存在的 GitHub Release 标签；所有矩阵任务通过后，工作流会把整合包和校验清单上传到该 Release，不会创建 GitHub Release。`.github/workflows/codeql.yml` 执行 C/C++ 静态分析；Dependabot 每周检查 GitHub Actions 引用。
 
-矩阵使用 QEMU 用户态执行；除 MIPS 小端在 Ubuntu 24.04 上运行外，其余目标均使用 Ubuntu 26.04。任务通过表示该目标的测试程序实际运行成功；这不代表矩阵之外的架构或真实硬件也已验证。
+矩阵使用 QEMU 用户态执行；除 MIPS 小端在 Ubuntu 24.04 上运行外，其余目标均使用 Ubuntu 26.04。手动运行时需填写已有 Release 的版本标签及是否为预发布版本；当前开发版默认选择预发布。上传成功后，工作流会将所选状态应用到该 Release，但不会创建 Release。任务通过表示该目标的测试程序实际运行成功；这不代表矩阵之外的架构或真实硬件也已验证。
 
 ## 变更与声明
 

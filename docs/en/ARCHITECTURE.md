@@ -25,20 +25,19 @@ implementation headers under `internal/` are not an external API.
 ## Architecture targets
 
 The configure script recognizes the architecture families represented in
-`arch/`: x86_64, x32, i386, ARM, AArch64, LoongArch64, m68k, MIPS, MIPS64,
-MIPS n32, MicroBlaze, OpenRISC, PowerPC, PowerPC64, RISC-V 32/64, SuperH, and
-S390X. Endianness and floating-point ABI variants are selected by the target
-compiler and its flags.
+`arch/`: x86_64, x32, 32-bit x86 (i486 and newer), ARM, AArch64, LoongArch64,
+m68k, MIPS, MIPS64, MIPS n32, MicroBlaze, OpenRISC, PowerPC, PowerPC64,
+RISC-V 32/64, SuperH, and S390X. Endianness and floating-point ABI variants
+are selected by the target compiler and its flags. The retained `arch/i386/`
+directory names the musl 32-bit x86 ABI implementation; it does not indicate
+support for the 80386 instruction baseline.
 
-The CI runtime matrix exercises x86_64, i386 ABI at the i486 floor, i586,
-i686, ARM soft-float, ARM hard-float, AArch64, MIPS little-endian, PowerPC,
-PowerPC64 little-endian, RISC-V 64, S390X, and m68k. Other recognized targets
-may be cross-compiled, but are not claimed to have runtime coverage in this
-matrix.
-
-An `i386` compiler target does not mean that an i386 instruction baseline is
-supported: the retained musl configure logic selects i486 because its
-implementation uses atomic operations unavailable on i386.
+The CI runtime matrix exercises x86_64, 32-bit x86 at the i486, i586, and i686
+instruction baselines, ARM soft-float, ARM hard-float, AArch64, MIPS
+little-endian, PowerPC, PowerPC64 little-endian, RISC-V 64, S390X, and m68k.
+The x86 jobs use distinct `-march` values and verify the effective compiler
+baseline before building. Other recognized targets may be cross-compiled,
+but are not claimed to have runtime coverage in this matrix.
 
 ## Build artifacts
 

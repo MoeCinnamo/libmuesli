@@ -46,9 +46,11 @@ The compiler, archiver, ranlib, target triplet, endianness, and floating-point
 ABI must agree. `arm` (soft-float) and `armhf` (hard-float) are different ABIs
 and their binaries must not be mixed.
 
-The musl i386 port requires an i486 instruction baseline. In this project,
-the i386 ABI is therefore built and tested with `-march=i486`; the separate
-i586 and i686 jobs use their corresponding CPU flags.
+The 32-bit x86 instruction baseline starts at i486; 80386 is not supported.
+CI builds and runs separate i486, i586, and i686 baselines with
+`-march=i486`, `-march=i586`, and `-march=i686`, respectively. The
+`i686-linux-gnu` cross-toolchain triplet selects the 32-bit x86 ABI; it does
+not override each job's explicit instruction baseline.
 
 ## Windows hosts
 

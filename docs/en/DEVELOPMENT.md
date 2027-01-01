@@ -17,8 +17,10 @@ The `tests/compat/` sources form a black-box test. The runner
 ranlib, QEMU user-mode executable, and target triplet in its `TARGET_*`
 environment variables. It fetches and verifies upstream musl 1.2.6 as the
 pinned ABI reference, builds both libcs, and runs a musl-built program through
-Muesli's staged loader. GitHub Actions supplies these variables for the
-architecture matrix.
+Muesli's staged loader. The test program and probe disable compiler-default
+stack protection so toolchain hardening does not add an unrelated
+`__stack_chk_fail_local` link dependency. GitHub Actions supplies these
+variables for the architecture matrix.
 
 ## CI and releases
 
@@ -31,7 +33,9 @@ compiler. GitHub Actions dependencies use exact version tags, not commit
 hashes. Tag pushes do not start CI. A manual dispatch requires the existing
 GitHub Release tag matching `v<VERSION>`; after all matrix jobs pass, the
 workflow uploads the combined packages and checksum manifest to that release.
-It does not create a GitHub Release.
+It does not create a GitHub Release. Manual dispatch also requires a
+prerelease choice, which is applied to the existing release after its assets
+are uploaded; the input defaults to true for the current development version.
 `.github/workflows/codeql.yml` performs C/C++ static analysis; Dependabot
 checks GitHub Actions references weekly.
 

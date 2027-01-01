@@ -81,10 +81,10 @@ test -s "$MUESLI_BUILD/build/libmuesli.a"
 test -s "$MUESLI_BUILD/build/libmuesli.so"
 
 "$UPSTREAM_PREFIX/bin/musl-gcc" $TARGET_CFLAGS \
-	-D_POSIX_C_SOURCE=200809L -std=c11 -O2 \
+	-fno-stack-protector -D_POSIX_C_SOURCE=200809L -std=c11 -O2 \
 	-pthread -ldl -o "$TEST_APP" "$ROOT/tests/compat/compat_test.c"
 "$UPSTREAM_PREFIX/bin/musl-gcc" $TARGET_CFLAGS \
-	-D_POSIX_C_SOURCE=200809L -std=c11 -O2 \
+	-fno-stack-protector -D_POSIX_C_SOURCE=200809L -std=c11 -O2 \
 	-fPIC -shared -o "$TEST_DSO" "$ROOT/tests/compat/probe.c"
 
 INTERPRETER=$(readelf -l "$TEST_APP" \

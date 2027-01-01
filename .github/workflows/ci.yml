@@ -11,6 +11,11 @@ on:
         description: Existing GitHub Release tag to receive the built packages
         required: true
         type: string
+      prerelease:
+        description: Mark the existing GitHub Release as a prerelease
+        required: true
+        default: true
+        type: boolean
 
 permissions:
   contents: read
@@ -41,6 +46,7 @@ jobs:
             ranlib: i686-linux-gnu-ranlib
             qemu: qemu-i386
             cpu: 486
+            march: i486
             cflags: -march=i486 -fcf-protection=none
           - arch: i586
             packages: gcc-i686-linux-gnu
@@ -50,6 +56,7 @@ jobs:
             ranlib: i686-linux-gnu-ranlib
             qemu: qemu-i386
             cpu: pentium
+            march: i586
             cflags: -march=i586 -fcf-protection=none
           - arch: i686
             packages: gcc-i686-linux-gnu
@@ -59,6 +66,7 @@ jobs:
             ranlib: i686-linux-gnu-ranlib
             qemu: qemu-i386
             cpu: pentium3
+            march: i686
             cflags: -march=i686 -fcf-protection=none
           - arch: arm
             packages: gcc-arm-linux-gnueabi
@@ -153,6 +161,21 @@ jobs:
             build-essential binutils curl gnupg qemu-user \
             ${{ matrix.packages }}
 
+      - name: Verify x86 instruction baseline
+        if: startsWith(matrix.arch, 'i')
+        env:
+          TARGET_CC: ${{ matrix.cc }}
+          TARGET_CFLAGS: ${{ matrix.cflags }}
+          EXPECTED_MARCH: ${{ matrix.march }}
+        run: |
+          actual_march=$("$TARGET_CC" $TARGET_CFLAGS -Q --help=target \
+            | awk '$1 == "-march=" { print $2; exit }')
+          test "$actual_march" = "$EXPECTED_MARCH" || {
+            printf 'Expected -march=%s, got -march=%s\n' \
+              "$EXPECTED_MARCH" "$actual_march" >&2
+            exit 1
+          }
+
       - name: Build Muesli and run musl ABI compatibility test
         env:
           TARGET_TRIPLET: ${{ matrix.triplet }}
@@ -225,7 +248,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.event.inputs.release_tag }}
+          RELEASE_PRERELEASE: ${{ inputs.prerelease }}
         run: |
           gh release upload "$RELEASE_TAG" \
             "$RUNNER_TEMP"/release/muesli-*.tar.gz \
             "$RUNNER_TEMP"/release/SHA256SUMS
+          gh release edit "$RELEASE_TAG" \
+            --prerelease="$RELEASE_PRERELEASE"

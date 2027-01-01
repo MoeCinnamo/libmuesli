@@ -31,13 +31,18 @@ pthread/TLS behavior, dynamic loading, and the traditional DES `crypt` result.
 
 Actions dependencies use explicit version tags rather than commit hashes.
 
-CI covers x86_64, the i386 ABI at musl's i486 instruction floor, i586, i686,
-ARM soft-float, ARM hard-float, AArch64, MIPS little-endian, PowerPC,
-PowerPC64 little-endian, RISC-V 64, S390X, and m68k. Pull requests and pushes
-to `master` run CI; tag pushes do not. Every successful workflow aggregates
-the architecture packages and checksum manifest into a downloadable workflow
-artifact. A manual dispatch can upload those files to an existing GitHub
-Release whose tag matches the source `VERSION`; it does not create a release.
+CI covers x86_64, 32-bit x86 at distinct i486, i586, and i686 instruction
+baselines, ARM soft-float, ARM hard-float, AArch64, MIPS little-endian,
+PowerPC, PowerPC64 little-endian, RISC-V 64, S390X, and m68k. The 80386
+instruction baseline is unsupported. The x86 jobs use the Debian
+`i686-linux-gnu` cross-toolchain for the shared 32-bit ABI, pass a matching
+`-march` option, and verify the compiler's effective instruction baseline.
+Pull requests and pushes to `master` run CI; tag pushes do not. Every
+successful workflow aggregates the architecture packages and checksum
+manifest into a downloadable workflow artifact. A manual dispatch can upload
+those files to an existing GitHub Release whose tag matches the source
+`VERSION`; it does not create a release. The dispatch requires a prerelease
+choice and applies it to the existing release after uploading its assets.
 
 ### Rationale
 

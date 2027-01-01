@@ -21,11 +21,9 @@ Muesli 目前保留 musl 的源码组织和构建系统。目录整理采取渐�
 
 ## 架构目标
 
-configure 脚本识别 `arch/` 中对应的架构系列：x86_64、x32、i386、ARM、AArch64、LoongArch64、m68k、MIPS、MIPS64、MIPS n32、MicroBlaze、OpenRISC、PowerPC、PowerPC64、RISC-V 32/64、SuperH 和 S390X。端序及浮点 ABI 变体由目标编译器和编译选项决定。
+configure 脚本识别 `arch/` 中对应的架构系列：x86_64、x32、32 位 x86（i486 及以上）、ARM、AArch64、LoongArch64、m68k、MIPS、MIPS64、MIPS n32、MicroBlaze、OpenRISC、PowerPC、PowerPC64、RISC-V 32/64、SuperH 和 S390X。端序及浮点 ABI 变体由目标编译器和编译选项决定。保留的 `arch/i386/` 目录表示 musl 的 32 位 x86 ABI 实现，不代表支持 80386 指令基线。
 
-CI 运行时矩阵覆盖 x86_64、以 i486 指令下限构建的 i386 ABI、i586、i686、ARM 软浮点、ARM 硬浮点、AArch64、MIPS 小端、PowerPC、PowerPC64 小端、RISC-V 64、S390X 和 m68k。其他已识别目标可以交叉编译，但目前不宣称它们已由此矩阵进行运行时验证。
-
-`i386` 编译器目标不表示支持 i386 指令集下限：保留的 musl configure 逻辑会选择 i486，因为实现使用了 i386 不具备的原子操作。
+CI 运行时矩阵覆盖 x86_64、分别以 i486、i586 和 i686 指令基线构建的 32 位 x86、ARM 软浮点、ARM 硬浮点、AArch64、MIPS 小端、PowerPC、PowerPC64 小端、RISC-V 64、S390X 和 m68k。x86 任务使用各自的 `-march` 值，并在构建前验证编译器实际采用的基线。其他已识别目标可以交叉编译，但目前不宣称它们已由此矩阵进行运行时验证。
 
 ## 构建产物
 

@@ -21,11 +21,9 @@ Muesli は現在 musl のソース構成とビルドシステムを維持して�
 
 ## アーキテクチャターゲット
 
-configure は `arch/` に対応する x86_64、x32、i386、ARM、AArch64、LoongArch64、m68k、MIPS、MIPS64、MIPS n32、MicroBlaze、OpenRISC、PowerPC、PowerPC64、RISC-V 32/64、SuperH、S390X の各系列を認識します。エンディアンと浮動小数点 ABI のバリアントは、ターゲットコンパイラとそのオプションで選択されます。
+configure は `arch/` に対応する x86_64、x32、32-bit x86（i486 以降）、ARM、AArch64、LoongArch64、m68k、MIPS、MIPS64、MIPS n32、MicroBlaze、OpenRISC、PowerPC、PowerPC64、RISC-V 32/64、SuperH、S390X の各系列を認識します。エンディアンと浮動小数点 ABI のバリアントは、ターゲットコンパイラとそのオプションで選択されます。保持されている `arch/i386/` ディレクトリは musl の 32-bit x86 ABI 実装を示し、80386 命令基準のサポートを意味しません。
 
-CI の実行時マトリクスは x86_64、i486 命令下限の i386 ABI、i586、i686、ARM ソフトフロート、ARM ハードフロート、AArch64、MIPS リトルエンディアン、PowerPC、PowerPC64 リトルエンディアン、RISC-V 64、S390X、m68k を実行します。その他の認識済みターゲットはクロスコンパイルできますが、このマトリクスによる実行時検証を保証しません。
-
-`i386` コンパイラターゲットは i386 命令下限のサポートを意味しません。保持している musl configure のロジックは、i386 にないアトミック操作を使うため i486 を選択します。
+CI の実行時マトリクスは x86_64、i486・i586・i686 の各命令基準を使う 32-bit x86、ARM ソフトフロート、ARM ハードフロート、AArch64、MIPS リトルエンディアン、PowerPC、PowerPC64 リトルエンディアン、RISC-V 64、S390X、m68k を実行します。x86 の各ジョブは異なる `-march` 値を使い、ビルド前にコンパイラの実効基準を検証します。その他の認識済みターゲットはクロスコンパイルできますが、このマトリクスによる実行時検証を保証しません。
 
 ## ビルド成果物
 
