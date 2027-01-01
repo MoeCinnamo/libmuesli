@@ -39,7 +39,7 @@ float log1pf(float x)
 		if (ix<<1 < 0x33800000<<1) {   /* |x| < 2**-24 */
 			/* underflow if subnormal */
 			if ((ix&0x7f800000) == 0)
-				FORCE_EVAL(x*x);
+				fp_force_evalf(x*x);
 			return x;
 		}
 		if (ix <= 0xbe95f619) { /* sqrt(2)/2- <= 1+x < sqrt(2)+ */

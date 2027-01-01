@@ -68,7 +68,7 @@ float expm1f(float x)
 		c = (hi-x)-lo;
 	} else if (hx < 0x33000000) {  /* when |x|<2**-25, return x */
 		if (hx < 0x00800000)
-			FORCE_EVAL(x*x);
+			fp_force_evalf(x*x);
 		return x;
 	} else
 		k = 0;

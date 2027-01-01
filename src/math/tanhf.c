@@ -32,7 +32,7 @@ float tanhf(float x)
 		t = -t/(t+2);
 	} else {
 		/* |x| is subnormal */
-		FORCE_EVAL(x*x);
+		fp_force_evalf(x*x);
 		t = x;
 	}
 	return sign ? -t : t;
