@@ -91,7 +91,11 @@ INTERPRETER=$(readelf -l "$TEST_APP" \
 	| sed -n 's/.*Requesting program interpreter: \(.*\)]/\1/p')
 test -n "$INTERPRETER"
 make -C "$MUESLI_BUILD" DESTDIR="$MUESLI_ROOT" install
-test -e "$MUESLI_ROOT$INTERPRETER"
+LOADER_PATH="$MUESLI_ROOT$INTERPRETER"
+# The installed absolute link points outside DESTDIR, so make it stage-relative for QEMU.
+rm -f "$LOADER_PATH"
+ln -s ../usr/lib/libc.so "$LOADER_PATH"
+test -e "$LOADER_PATH"
 
 (
 	cd "$WORK"
