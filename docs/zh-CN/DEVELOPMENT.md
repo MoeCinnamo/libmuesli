@@ -10,7 +10,7 @@
 
 ## CI 与发布
 
-`.github/workflows/ci.yml` 在 Ubuntu 26.04 上构建静态和动态库，在架构矩阵中运行 ABI 测试，并为每个目标上传暂存包。MIPS 小端矩阵项使用 Ubuntu 24.04，以提供所需的交叉编译器。GitHub Actions 依赖使用精确版本标签，不使用提交哈希。当前 `VERSION` 为 `0.1.0-dev`；`v<VERSION>` 格式的标签会在所有矩阵任务通过后发布这些包及 SHA-256 清单，带连字符的版本会发布为 GitHub 预发布版。`.github/workflows/codeql.yml` 执行 C/C++ 静态分析；Dependabot 每周检查 GitHub Actions 引用。
+`.github/workflows/ci.yml` 会在拉取请求、推送到 `master` 以及手动触发时运行。它在架构矩阵中构建静态和动态库、运行 ABI 测试，为每个目标上传暂存包，随后将整合后的架构包和 `SHA256SUMS` 作为工作流产物上传，保留 14 天。MIPS 小端矩阵项使用 Ubuntu 24.04，以提供所需的交叉编译器。GitHub Actions 依赖使用精确版本标签，不使用提交哈希。推送 tag 不会触发 CI。手动触发时必须输入与 `v<VERSION>` 一致且已存在的 GitHub Release 标签；所有矩阵任务通过后，工作流会把整合包和校验清单上传到该 Release，不会创建 GitHub Release。`.github/workflows/codeql.yml` 执行 C/C++ 静态分析；Dependabot 每周检查 GitHub Actions 引用。
 
 矩阵使用 QEMU 用户态执行；除 MIPS 小端在 Ubuntu 24.04 上运行外，其余目标均使用 Ubuntu 26.04。任务通过表示该目标的测试程序实际运行成功；这不代表矩阵之外的架构或真实硬件也已验证。
 

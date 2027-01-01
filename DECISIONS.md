@@ -33,9 +33,11 @@ Actions dependencies use explicit version tags rather than commit hashes.
 
 CI covers x86_64, the i386 ABI at musl's i486 instruction floor, i586, i686,
 ARM soft-float, ARM hard-float, AArch64, MIPS little-endian, PowerPC,
-PowerPC64 little-endian, RISC-V 64, S390X, and m68k. A tagged release is
-published only after every matrix entry passes. Release archives include
-headers, libc libraries, the dynamic-loader path, and checksums.
+PowerPC64 little-endian, RISC-V 64, S390X, and m68k. Pull requests and pushes
+to `master` run CI; tag pushes do not. Every successful workflow aggregates
+the architecture packages and checksum manifest into a downloadable workflow
+artifact. A manual dispatch can upload those files to an existing GitHub
+Release whose tag matches the source `VERSION`; it does not create a release.
 
 ### Rationale
 

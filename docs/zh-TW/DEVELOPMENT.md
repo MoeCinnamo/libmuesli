@@ -10,7 +10,7 @@
 
 ## CI 與發行
 
-`.github/workflows/ci.yml` 在 Ubuntu 26.04 上建置靜態與動態函式庫，在架構矩陣執行 ABI 測試，並為每個目標上傳暫存套件。MIPS 小端矩陣項目使用 Ubuntu 24.04，以提供所需的交叉編譯器。GitHub Actions 相依項目使用明確的完整版本標籤，不使用提交雜湊。目前的 `VERSION` 為 `0.1.0-dev`；`v<VERSION>` 格式的標籤會在所有矩陣工作通過後發行這些套件及 SHA-256 清單，含連字號的版本會發行為 GitHub 預先發行版。`.github/workflows/codeql.yml` 執行 C/C++ 靜態分析；Dependabot 每週檢查 GitHub Actions 引用。
+`.github/workflows/ci.yml` 會在提取要求、推送至 `master` 及手動觸發時執行。它會在架構矩陣建置靜態與動態函式庫、執行 ABI 測試、為每個目標上傳暫存套件，再將整合後的架構套件與 `SHA256SUMS` 作為工作流程產物上傳，保留 14 天。MIPS 小端矩陣項目使用 Ubuntu 24.04，以提供所需的交叉編譯器。GitHub Actions 相依項目使用明確的完整版本標籤，不使用提交雜湊。推送 tag 不會觸發 CI。手動觸發時必須輸入與 `v<VERSION>` 相符且已存在的 GitHub Release 標籤；所有矩陣工作通過後，工作流程會將整合套件與校驗清單上傳至該 Release，不會建立 GitHub Release。`.github/workflows/codeql.yml` 執行 C/C++ 靜態分析；Dependabot 每週檢查 GitHub Actions 引用。
 
 矩陣使用 QEMU 使用者模式；除 MIPS 小端在 Ubuntu 24.04 上執行外，其餘目標均使用 Ubuntu 26.04。工作通過表示該目標的測試程式確實執行成功；不代表矩陣以外的架構或實體硬體也已驗證。
 

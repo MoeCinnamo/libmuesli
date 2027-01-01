@@ -22,13 +22,16 @@ architecture matrix.
 
 ## CI and releases
 
-`.github/workflows/ci.yml` runs on Ubuntu 26.04, builds static and shared
-libraries, runs the ABI test on the architecture matrix, and uploads one
-staged package per target. The MIPS little-endian matrix entry uses Ubuntu
-24.04 for its cross compiler. GitHub Actions dependencies use exact version
-tags, not commit hashes. The current `VERSION` is `0.1.0-dev`; tags of the
-form `v<VERSION>` publish the tested packages and a SHA-256 manifest, and
-hyphenated versions are published as GitHub prereleases.
+`.github/workflows/ci.yml` runs for pull requests, pushes to `master`, and
+manual dispatches. It builds static and shared libraries, runs the ABI test on
+the architecture matrix, uploads one staged package per target, then uploads
+the combined packages and `SHA256SUMS` as a workflow artifact retained for 14
+days. The MIPS little-endian matrix entry uses Ubuntu 24.04 for its cross
+compiler. GitHub Actions dependencies use exact version tags, not commit
+hashes. Tag pushes do not start CI. A manual dispatch requires the existing
+GitHub Release tag matching `v<VERSION>`; after all matrix jobs pass, the
+workflow uploads the combined packages and checksum manifest to that release.
+It does not create a GitHub Release.
 `.github/workflows/codeql.yml` performs C/C++ static analysis; Dependabot
 checks GitHub Actions references weekly.
 
