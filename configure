@@ -222,7 +222,7 @@ trap 'rm "$tmpc"' EXIT INT QUIT TERM HUP
 #
 # Check that the requested malloc implementation exists
 #
-test -d "$srcdir/src/malloc/$malloc_dir" \
+test -d "$srcdir/internal/malloc/$malloc_dir" \
 || fail "$0: error: chosen malloc implementation '$malloc_dir' does not exist"
 
 #
@@ -472,11 +472,15 @@ case "$optimize" in
 esac
 printf " $this"
 case "$this" in
+internal) this=. ;;
+malloc) this="malloc/$malloc_dir" ;;
+esac
+case "$this" in
 */*.c) ;;
 */*) this=$this*.c ;;
 *) this=$this/*.c ;;
 esac
-OPTIMIZE_GLOBS="$OPTIMIZE_GLOBS $this"
+OPTIMIZE_GLOBS="$OPTIMIZE_GLOBS internal/$this"
 done
 OPTIMIZE_GLOBS=${OPTIMIZE_GLOBS# }
 printf "\n"

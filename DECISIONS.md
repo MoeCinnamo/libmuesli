@@ -31,6 +31,14 @@ pthread/TLS behavior, dynamic loading, and the traditional DES `crypt` result.
 
 Actions dependencies use explicit version tags rather than commit hashes.
 
+Libc implementation modules and allocator sources are organized directly
+under `internal/<module>/`. Compatibility code, startup-object sources, and
+dynamic-linker code live in `internal/compat/`, `internal/crt/`, and
+`internal/ldso/`, respectively. Shared private headers are at the root of
+`internal/`, with additional private headers under `internal/include/`.
+Public headers remain under `include/`, and architecture-specific ABI
+definitions and implementation paths remain under `arch/`.
+
 CI covers x86_64, 32-bit x86 at distinct i486, i586, and i686 instruction
 baselines, ARM soft-float, ARM hard-float, AArch64, MIPS little-endian,
 PowerPC, PowerPC64 little-endian, RISC-V 64, S390X, and m68k. The 80386
@@ -56,6 +64,10 @@ little-endian cross compiler required by that matrix entry. PowerPC cross
 compilers may default to a `long double` representation that does not match
 musl's headers, so both PowerPC targets use the supported binary64 mode
 consistently for the upstream reference, Muesli, and test executables.
+Keeping private implementation modules directly under one internal boundary
+while grouping them by responsibility makes package ownership visible without
+changing public headers, architecture ABI paths, installed names, or
+musl-compatible build outputs.
 Launching through the interpreter path in a staged Muesli root tests the
 normal dynamic execution path rather than merely invoking a compiler or
 inspecting an ELF file. QEMU user mode provides repeatable execution on hosted

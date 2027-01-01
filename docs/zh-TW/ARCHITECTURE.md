@@ -1,23 +1,25 @@
 # 原始碼配置與架構
 
-Muesli 目前保留 musl 的原始碼組織與建置系統。目錄整理採漸進方式，以維持既有 musl 建置流程及各架構程式碼可用。
+Muesli 保留 musl 的 configure、Make 建置系統及架構目錄配置。私有實作模組依職責直接組織於 `internal/` 下。
 
 ## 主要目錄
 
 | 路徑 | 職責 |
 | --- | --- |
-| `src/` | 依 API 領域組織的 libc 實作 |
-| `internal/libc/` | 移入此處的部分 libc 私有標頭檔與實作 |
+| `internal/<module>/` | 依職責組織的 libc 實作模組與配置器原始碼 |
+| `internal/compat/` | 依架構選用的相容實作 |
+| `internal/crt/` | 安裝供工具鏈使用的啟動物件原始碼 |
+| `internal/ldso/api/` | 動態連結器的 libc 入口實作 |
+| `internal/ldso/runtime/` | 動態連結器執行階段實作 |
+| `internal/include/` | 建置期間使用的 libc 私有標頭檔 |
+| `internal/` | 共用私有標頭檔與核心實作檔案 |
 | `arch/<arch>/` | 系統呼叫、ABI、型別、組合語言及架構設定 |
 | `arch/generic/` | 與架構無關的底層定義 |
 | `include/` | 安裝供外部使用的 libc 公開標頭檔 |
-| `crt/` | 可執行檔與共享物件的啟動物件 |
-| `ldso/` | 動態連結器實作 |
-| `compat/` | 建置使用的相容程式碼 |
 | `tools/` | configure、建置輔助程式及腳本 |
 | `build/` | 產生的物件、函式庫與 `libmuesli` 別名 |
 
-`build/` 是產生目錄。公開標頭檔位於 `include/`；`internal/` 中的私有實作標頭檔並非外部 API。
+`build/` 是產生目錄。公開標頭檔位於 `include/`；`internal/` 中的私有實作並非外部 API。架構 ABI 定義與架構專用原始碼路徑仍位於 `arch/`。
 
 ## 架構目標
 

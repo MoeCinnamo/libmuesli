@@ -1,26 +1,29 @@
 # Source Layout and Architectures
 
-Muesli currently keeps the musl source organization and build system. The
-ongoing directory cleanup is deliberately incremental so architecture code
-and existing musl build behavior remain available.
+Muesli keeps the musl configure and Make build system and architecture layout.
+Private implementation modules are grouped directly under `internal/` by
+responsibility.
 
 ## Main directories
 
 | Path | Responsibility |
 | --- | --- |
-| `src/` | libc implementation, grouped by API area |
-| `internal/libc/` | selected private libc headers and implementation files |
+| `internal/<module>/` | libc implementation modules and allocator sources, grouped by responsibility |
+| `internal/compat/` | compatibility implementations selected by architecture |
+| `internal/crt/` | startup-object sources installed for toolchains |
+| `internal/ldso/api/` | dynamic-linker libc entry points |
+| `internal/ldso/runtime/` | dynamic-linker runtime implementation |
+| `internal/include/` | private libc headers used during the build |
+| `internal/` | shared private headers and core implementation files |
 | `arch/<arch>/` | syscall, ABI, type, assembly, and architecture configuration |
 | `arch/generic/` | architecture-independent low-level definitions |
 | `include/` | public libc headers installed for consumers |
-| `crt/` | executable and shared-object startup objects |
-| `ldso/` | dynamic linker implementation |
-| `compat/` | compatibility code used by the build |
 | `tools/` | configure/build helper programs and scripts |
 | `build/` | generated objects, libraries, and `libmuesli` aliases |
 
 `build/` is generated output. The public headers are under `include/`; private
-implementation headers under `internal/` are not an external API.
+implementation under `internal/` is not an external API. Architecture-specific
+ABI definitions and source paths remain under `arch/`.
 
 ## Architecture targets
 

@@ -2,7 +2,7 @@
 
 Muesli libc 是一個以 musl libc 為基礎的 libc 專案。Muesli（麥片）由顆粒分明的穀物組成，也可以自由搭配；這幅畫面體現了專案方向：讓 libc 由界線清楚、可組合的部分構成。
 
-專案保留 musl 的 configure/Make 建置系統及大部分架構原始碼配置。部分私有實作檔案已移至 `internal/libc`；這是漸進式目錄整理，並非取代 musl 的架構原始碼樹。
+專案保留 musl 的 configure/Make 建置系統及大部分架構原始碼配置。私有實作模組依職責直接組織於 `internal/` 下；公開標頭檔仍位於 `include/`，架構專用程式碼仍位於 `arch/`。
 
 ## 文件
 

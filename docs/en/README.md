@@ -5,9 +5,9 @@ grains remain distinct and can be freely combined. The image reflects the
 project's direction: a libc made from clear, composable parts.
 
 The project retains musl's configure and Make build system and most of its
-architecture-specific source layout. Selected private implementation files
-have moved under `internal/libc`; this is an incremental organization change,
-not a replacement of the musl architecture tree.
+architecture-specific source layout. Private implementation modules are
+grouped directly under `internal/` by responsibility; public headers remain
+under `include/`, and architecture-specific code remains under `arch/`.
 
 ## Guides
 
