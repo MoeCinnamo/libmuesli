@@ -37,6 +37,9 @@ PowerPC, PowerPC64 little-endian, RISC-V 64, S390X, and m68k. The 80386
 instruction baseline is unsupported. The x86 jobs use the Debian
 `i686-linux-gnu` cross-toolchain for the shared 32-bit ABI, pass a matching
 `-march` option, and verify the compiler's effective instruction baseline.
+The PowerPC and PowerPC64 little-endian jobs pass `-mlong-double-64` to both
+musl builds and compatibility binaries so the compiler ABI matches the
+project's binary64 `long double` definitions.
 Pull requests and pushes to `master` run CI; tag pushes do not. Every
 successful workflow aggregates the architecture packages and checksum
 manifest into a downloadable workflow artifact. A manual dispatch can upload
@@ -49,10 +52,14 @@ choice and applies it to the existing release after uploading its assets.
 Using a pinned upstream musl release avoids confusing compiler or header
 incompatibility with Muesli ABI behavior and keeps the compatibility baseline
 independent from Muesli's release number. Ubuntu 24.04 provides the MIPS
-little-endian cross compiler required by that matrix entry. Launching through
-the interpreter path in a staged Muesli root tests the normal dynamic
-execution path rather than merely invoking a compiler or inspecting an ELF
-file. QEMU user mode provides repeatable execution on hosted x86_64 runners.
+little-endian cross compiler required by that matrix entry. PowerPC cross
+compilers may default to a `long double` representation that does not match
+musl's headers, so both PowerPC targets use the supported binary64 mode
+consistently for the upstream reference, Muesli, and test executables.
+Launching through the interpreter path in a staged Muesli root tests the
+normal dynamic execution path rather than merely invoking a compiler or
+inspecting an ELF file. QEMU user mode provides repeatable execution on hosted
+x86_64 runners.
 
 ### Alternatives
 

@@ -113,7 +113,7 @@ jobs:
             ranlib: powerpc-linux-gnu-ranlib
             qemu: qemu-ppc
             cpu: ""
-            cflags: ""
+            cflags: -mlong-double-64
           - arch: powerpc64le
             packages: gcc-powerpc64le-linux-gnu
             triplet: powerpc64le-linux-gnu
@@ -122,7 +122,7 @@ jobs:
             ranlib: powerpc64le-linux-gnu-ranlib
             qemu: qemu-ppc64le
             cpu: ""
-            cflags: ""
+            cflags: -mlong-double-64
           - arch: riscv64
             packages: gcc-riscv64-linux-gnu
             triplet: riscv64-linux-gnu
