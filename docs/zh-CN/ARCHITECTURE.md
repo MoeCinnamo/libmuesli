@@ -1,23 +1,25 @@
 # 源码布局与架构
 
-Muesli 目前保留 musl 的源码组织和构建系统。目录整理采取渐进方式，以继续支持现有 musl 构建流程和各架构代码。
+Muesli 保留 musl 的 configure、Make 构建系统和架构目录布局。私有实现模块按职责直接组织在 `internal/` 下。
 
 ## 主要目录
 
 | 路径 | 职责 |
 | --- | --- |
-| `src/` | 按 API 领域组织的 libc 实现 |
-| `internal/libc/` | 迁入此处的部分 libc 私有头文件和实现 |
+| `internal/<module>/` | 按职责组织的 libc 实现模块和分配器源码 |
+| `internal/compat/` | 按架构选择的兼容实现 |
+| `internal/crt/` | 安装供工具链使用的启动对象源码 |
+| `internal/ldso/api/` | 动态链接器的 libc 入口实现 |
+| `internal/ldso/runtime/` | 动态链接器运行时实现 |
+| `internal/include/` | 构建期间使用的 libc 私有头文件 |
+| `internal/` | 共享私有头文件和核心实现文件 |
 | `arch/<arch>/` | 系统调用、ABI、类型、汇编和架构配置 |
 | `arch/generic/` | 与架构无关的底层定义 |
 | `include/` | 安装供外部使用的 libc 公共头文件 |
-| `crt/` | 可执行文件和共享对象的启动对象 |
-| `ldso/` | 动态链接器实现 |
-| `compat/` | 构建使用的兼容代码 |
 | `tools/` | configure、构建辅助程序和脚本 |
 | `build/` | 生成的对象、库和 `libmuesli` 别名 |
 
-`build/` 是生成目录。公共头文件位于 `include/`；`internal/` 中的私有实现头文件不是外部 API。
+`build/` 是生成目录。公共头文件位于 `include/`；`internal/` 中的私有实现不是外部 API。架构 ABI 定义和架构专用源码路径仍位于 `arch/`。
 
 ## 架构目标
 

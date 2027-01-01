@@ -21,7 +21,7 @@ MALLOC_DIR = mallocng
 BUILD_DIR = build
 OBJ_DIR = $(BUILD_DIR)/obj
 LIB_DIR = $(BUILD_DIR)/lib
-SRC_DIRS = $(addprefix $(srcdir)/,src/* internal/libc src/malloc/$(MALLOC_DIR) crt ldso $(COMPAT_SRC_DIRS))
+SRC_DIRS = $(addprefix $(srcdir)/,internal internal/* internal/malloc/$(MALLOC_DIR) internal/ldso/api internal/ldso/runtime $(COMPAT_SRC_DIRS))
 BASE_GLOBS = $(addsuffix /*.c,$(SRC_DIRS))
 ARCH_GLOBS = $(addsuffix /$(ARCH)/*.[csS],$(SRC_DIRS))
 BASE_SRCS = $(sort $(wildcard $(BASE_GLOBS)))
@@ -31,15 +31,15 @@ ARCH_OBJS = $(patsubst $(srcdir)/%,%.o,$(basename $(ARCH_SRCS)))
 REPLACED_OBJS = $(sort $(subst /$(ARCH)/,/,$(ARCH_OBJS)))
 ALL_OBJS = $(addprefix $(OBJ_DIR)/, $(filter-out $(REPLACED_OBJS), $(sort $(BASE_OBJS) $(ARCH_OBJS))))
 
-LIBC_OBJS = $(filter $(OBJ_DIR)/src/% $(OBJ_DIR)/internal/libc/% $(OBJ_DIR)/compat/%,$(ALL_OBJS))
-LDSO_OBJS = $(filter $(OBJ_DIR)/ldso/%,$(ALL_OBJS:%.o=%.lo))
-CRT_OBJS = $(filter $(OBJ_DIR)/crt/%,$(ALL_OBJS))
+LDSO_OBJS = $(filter $(OBJ_DIR)/internal/ldso/runtime/%,$(ALL_OBJS:%.o=%.lo))
+CRT_OBJS = $(filter $(OBJ_DIR)/internal/crt/%,$(ALL_OBJS))
+LIBC_OBJS = $(filter-out $(CRT_OBJS) $(LDSO_OBJS:%.lo=%.o),$(filter $(OBJ_DIR)/internal/%,$(ALL_OBJS)))
 
 AOBJS = $(LIBC_OBJS)
 LOBJS = $(LIBC_OBJS:.o=.lo)
 GENH = $(OBJ_DIR)/include/bits/alltypes.h $(OBJ_DIR)/include/bits/syscall.h
-GENH_INT = $(OBJ_DIR)/internal/libc/version.h
-IMPH = $(addprefix $(srcdir)/, internal/libc/stdio_impl.h internal/libc/pthread_impl.h internal/libc/locale_impl.h internal/libc/libc.h)
+GENH_INT = $(OBJ_DIR)/internal/version.h
+IMPH = $(addprefix $(srcdir)/, internal/stdio_impl.h internal/pthread_impl.h internal/locale_impl.h internal/libc.h)
 
 LDFLAGS =
 LDFLAGS_AUTO =
@@ -50,7 +50,7 @@ CFLAGS_AUTO = -Os -pipe
 CFLAGS_C99FSE = -std=c99 -ffreestanding -nostdinc 
 
 CFLAGS_ALL = $(CFLAGS_C99FSE)
-CFLAGS_ALL += -D_XOPEN_SOURCE=700 -I$(srcdir)/arch/$(ARCH) -I$(srcdir)/arch/generic -I$(OBJ_DIR)/internal/libc -I$(srcdir)/src/include -I$(srcdir)/internal/libc -I$(OBJ_DIR)/include -I$(srcdir)/include
+CFLAGS_ALL += -D_XOPEN_SOURCE=700 -I$(srcdir)/arch/$(ARCH) -I$(srcdir)/arch/generic -I$(OBJ_DIR)/internal -I$(srcdir)/internal/include -I$(srcdir)/internal -I$(OBJ_DIR)/include -I$(srcdir)/include
 CFLAGS_ALL += $(CPPFLAGS) $(CFLAGS_AUTO) $(CFLAGS)
 
 LDFLAGS_ALL = $(LDFLAGS_AUTO) $(LDFLAGS)
@@ -106,20 +106,20 @@ $(OBJ_DIR)/include/bits/syscall.h: $(srcdir)/arch/$(ARCH)/bits/syscall.h.in
 	cp $< $@
 	sed -n -e s/__NR_/SYS_/p < $< >> $@
 
-$(OBJ_DIR)/internal/libc/version.h: $(wildcard $(srcdir)/VERSION $(srcdir)/.git)
+$(OBJ_DIR)/internal/version.h: $(wildcard $(srcdir)/VERSION $(srcdir)/.git)
 	printf '#define VERSION "%s"\n' "$$(cd $(srcdir); sh tools/version.sh)" > $@
 
-$(OBJ_DIR)/internal/libc/version.o $(OBJ_DIR)/internal/libc/version.lo: $(OBJ_DIR)/internal/libc/version.h
+$(OBJ_DIR)/internal/version.o $(OBJ_DIR)/internal/version.lo: $(OBJ_DIR)/internal/version.h
 
-$(OBJ_DIR)/crt/rcrt1.o $(OBJ_DIR)/ldso/dlstart.lo $(OBJ_DIR)/ldso/dynlink.lo: $(srcdir)/internal/libc/dynlink.h $(srcdir)/arch/$(ARCH)/reloc.h
+$(OBJ_DIR)/internal/crt/rcrt1.o $(OBJ_DIR)/internal/ldso/runtime/dlstart.lo $(OBJ_DIR)/internal/ldso/runtime/dynlink.lo: $(srcdir)/internal/dynlink.h $(srcdir)/arch/$(ARCH)/reloc.h
 
-$(OBJ_DIR)/crt/crt1.o $(OBJ_DIR)/crt/Scrt1.o $(OBJ_DIR)/crt/rcrt1.o $(OBJ_DIR)/ldso/dlstart.lo: $(srcdir)/arch/$(ARCH)/crt_arch.h
+$(OBJ_DIR)/internal/crt/crt1.o $(OBJ_DIR)/internal/crt/Scrt1.o $(OBJ_DIR)/internal/crt/rcrt1.o $(OBJ_DIR)/internal/ldso/runtime/dlstart.lo: $(srcdir)/arch/$(ARCH)/crt_arch.h
 
-$(OBJ_DIR)/crt/rcrt1.o: $(srcdir)/ldso/dlstart.c
+$(OBJ_DIR)/internal/crt/rcrt1.o: $(srcdir)/internal/ldso/runtime/dlstart.c
 
-$(OBJ_DIR)/crt/Scrt1.o $(OBJ_DIR)/crt/rcrt1.o: CFLAGS_ALL += -fPIC
+$(OBJ_DIR)/internal/crt/Scrt1.o $(OBJ_DIR)/internal/crt/rcrt1.o: CFLAGS_ALL += -fPIC
 
-OPTIMIZE_SRCS = $(wildcard $(OPTIMIZE_GLOBS:%=$(srcdir)/src/%))
+OPTIMIZE_SRCS = $(wildcard $(OPTIMIZE_GLOBS:%=$(srcdir)/%))
 $(OPTIMIZE_SRCS:$(srcdir)/%.c=$(OBJ_DIR)/%.o) $(OPTIMIZE_SRCS:$(srcdir)/%.c=$(OBJ_DIR)/%.lo): CFLAGS += -O3
 
 MEMOPS_OBJS = $(filter %/memcpy.o %/memmove.o %/memcmp.o %/memset.o, $(LIBC_OBJS))
@@ -175,10 +175,10 @@ $(EMPTY_LIBS):
 	rm -f $@
 	$(AR) rc $@
 
-$(LIB_DIR)/%.o: $(OBJ_DIR)/crt/$(ARCH)/%.o
+$(LIB_DIR)/%.o: $(OBJ_DIR)/internal/crt/$(ARCH)/%.o
 	cp $< $@
 
-$(LIB_DIR)/%.o: $(OBJ_DIR)/crt/%.o
+$(LIB_DIR)/%.o: $(OBJ_DIR)/internal/crt/%.o
 	cp $< $@
 
 $(LIB_DIR)/musl-gcc.specs: $(srcdir)/tools/musl-gcc.specs.sh config.mak
