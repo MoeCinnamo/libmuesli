@@ -302,11 +302,11 @@ fi
 fi
 
 if test "$gcc_wrapper" = yes ; then
-tools="$tools obj/musl-gcc"
-tool_libs="$tool_libs lib/musl-gcc.specs"
+ tools="$tools build/obj/musl-gcc"
+ tool_libs="$tool_libs build/lib/musl-gcc.specs"
 fi
 if test "$clang_wrapper" = yes ; then
-tools="$tools obj/musl-clang obj/ld.musl-clang"
+ tools="$tools build/obj/musl-clang build/obj/ld.musl-clang"
 fi
 
 #
