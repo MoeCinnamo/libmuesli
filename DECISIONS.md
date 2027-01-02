@@ -47,7 +47,11 @@ retention period, separate from architecture packages and GitHub Release
 assets. Pin this CI toolchain to Clang/LLVM 21 and compiler-rt 21. Resolve the
 x86_64 profile runtime with `clang-21 --print-file-name` and use
 `llvm-profdata-21` and `llvm-cov-21` so compiler, runtime, and report tools
-cannot drift independently with the runner's default LLVM version.
+cannot drift independently with the runner's default LLVM version. The
+coverage runner compiles a PIC-only compatibility object with the upstream
+musl wrapper to adapt compiler-rt's `__vfprintf_chk` and `__vsnprintf_chk`
+calls to Muesli's standard stdio functions. Append that object after the
+profile archive and keep it out of normal architecture jobs and packages.
 
 ### Rationale
 
@@ -63,7 +67,9 @@ build outputs. Clang's profile runtime avoids linking GCC's host `libgcov`
 into the freestanding libc. Resolving the profile runtime through the
 versioned compiler driver avoids assuming its installation directory; using
 the matching report tools keeps coverage processing aligned with the
-instrumentation format emitted by the same Clang release.
+instrumentation format emitted by the same Clang release. A coverage-only
+adapter resolves the profile runtime's glibc fortify references without
+adding those symbols or a glibc dependency to production Muesli builds.
 
 ### Alternatives
 

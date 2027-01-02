@@ -46,7 +46,10 @@ An independent x86_64 job builds the upstream musl reference with GCC and
 Muesli with Clang 21 source-based coverage instrumentation. The coverage-only
 Muesli build links the matching compiler-rt 21 profile runtime, runs the same
 musl ABI test, and uses `llvm-profdata-21` and `llvm-cov-21` to create HTML and
-LCOV reports.
+LCOV reports. The compatibility runner builds a PIC adapter with the upstream
+musl wrapper for compiler-rt's glibc fortify formatting calls; it forwards
+them to Muesli's `vfprintf` and `vsnprintf` and is linked only in the coverage
+job.
 The separate workflow artifact is retained for 14 days and is not included in
 architecture packages or GitHub Release assets. Dependabot checks GitHub
 Actions references weekly.
