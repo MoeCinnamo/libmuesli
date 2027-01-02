@@ -1,6 +1,6 @@
 #define _GNU_SOURCE
 #include <unistd.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int getresuid(uid_t *ruid, uid_t *euid, uid_t *suid)
 {

@@ -6,10 +6,10 @@
 #include <unistd.h>
 #include <stdlib.h>
 #include <sys/auxv.h>
-#include "syscall.h"
-#include "atomic.h"
-#include "pthread_impl.h"
-#include "aio_impl.h"
+#include "syscall/syscall.h"
+#include "sync/atomic.h"
+#include "thread/pthread_impl.h"
+#include "aio/aio_impl.h"
 
 #define malloc __libc_malloc
 #define calloc __libc_calloc

@@ -3,9 +3,9 @@
 #include <fcntl.h>
 #include <signal.h>
 #include <unistd.h>
-#include "syscall.h"
-#include "atomic.h"
-#include "libc.h"
+#include "syscall/syscall.h"
+#include "sync/atomic.h"
+#include "core/libc.h"
 
 static void dummy(void) {}
 weak_alias(dummy, _init);

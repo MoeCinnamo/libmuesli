@@ -1,4 +1,4 @@
-#include "shgetc.h"
+#include "stdio/shgetc.h"
 
 /* The shcnt field stores the number of bytes read so far, offset by
  * the value of buf-rpos at the last function call (__shlim or __shgetc),

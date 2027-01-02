@@ -1,5 +1,5 @@
 #include <sys/xattr.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 ssize_t getxattr(const char *path, const char *name, void *value, size_t size)
 {

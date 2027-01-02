@@ -1,8 +1,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <pthread.h>
-#include "locale_impl.h"
-#include "lock.h"
+#include "locale/locale_impl.h"
+#include "sync/lock.h"
 
 #define malloc __libc_malloc
 #define calloc undef

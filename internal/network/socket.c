@@ -1,7 +1,7 @@
 #include <sys/socket.h>
 #include <fcntl.h>
 #include <errno.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int socket(int domain, int type, int protocol)
 {

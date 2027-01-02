@@ -2,7 +2,7 @@
 #include <stddef.h>
 #include <netdb.h>
 #include "lookup.h"
-#include "lock.h"
+#include "sync/lock.h"
 
 void freeaddrinfo(struct addrinfo *p)
 {

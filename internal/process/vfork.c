@@ -1,7 +1,7 @@
 #define _GNU_SOURCE
 #include <unistd.h>
 #include <signal.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 pid_t vfork(void)
 {

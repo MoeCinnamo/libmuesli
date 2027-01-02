@@ -1,5 +1,5 @@
 #include <time.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 time_t time(time_t *t)
 {

@@ -1,9 +1,9 @@
 #include <locale.h>
 #include <stdlib.h>
 #include <string.h>
-#include "locale_impl.h"
-#include "libc.h"
-#include "lock.h"
+#include "locale/locale_impl.h"
+#include "core/libc.h"
+#include "sync/lock.h"
 
 static char buf[LC_ALL*(LOCALE_NAME_MAX+1)];
 

@@ -1,6 +1,6 @@
 #define _GNU_SOURCE
 #include <fcntl.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int fallocate(int fd, int mode, off_t base, off_t len)
 {

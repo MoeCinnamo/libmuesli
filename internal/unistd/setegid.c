@@ -1,6 +1,6 @@
 #include <unistd.h>
-#include "libc.h"
-#include "syscall.h"
+#include "core/libc.h"
+#include "syscall/syscall.h"
 
 int setegid(gid_t egid)
 {

@@ -1,7 +1,7 @@
 #define _GNU_SOURCE
 #include <sys/uio.h>
 #include <unistd.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 ssize_t pwritev2(int fd, const struct iovec *iov, int count, off_t ofs, int flags)
 {

@@ -1,7 +1,7 @@
 #include <unistd.h>
 #include <errno.h>
 #include <sys/stat.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int ttyname_r(int fd, char *name, size_t size)
 {

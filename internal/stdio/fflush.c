@@ -1,4 +1,4 @@
-#include "stdio_impl.h"
+#include "stdio/stdio_impl.h"
 
 /* stdout.c will override this if linked */
 static FILE *volatile dummy = 0;

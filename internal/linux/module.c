@@ -1,4 +1,4 @@
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int init_module(void *a, unsigned long b, const char *c)
 {

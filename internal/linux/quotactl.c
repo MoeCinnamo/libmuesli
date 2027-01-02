@@ -1,5 +1,5 @@
 #include <sys/quota.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int quotactl(int cmd, const char *special, int id, char *addr)
 {

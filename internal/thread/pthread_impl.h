@@ -6,10 +6,10 @@
 #include <errno.h>
 #include <limits.h>
 #include <sys/mman.h>
-#include "libc.h"
-#include "syscall.h"
-#include "atomic.h"
-#include "futex.h"
+#include "core/libc.h"
+#include "syscall/syscall.h"
+#include "sync/atomic.h"
+#include "sync/futex.h"
 
 #include "pthread_arch.h"
 

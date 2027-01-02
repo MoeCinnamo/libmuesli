@@ -1,7 +1,7 @@
 #include <sys/ptrace.h>
 #include <stdarg.h>
 #include <unistd.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 long ptrace(int req, ...)
 {

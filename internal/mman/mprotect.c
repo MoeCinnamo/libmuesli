@@ -1,6 +1,6 @@
 #include <sys/mman.h>
-#include "libc.h"
-#include "syscall.h"
+#include "core/libc.h"
+#include "syscall/syscall.h"
 
 int __mprotect(void *addr, size_t len, int prot)
 {

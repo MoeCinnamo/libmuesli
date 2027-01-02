@@ -1,9 +1,9 @@
 #include <unistd.h>
 #include <errno.h>
-#include "libc.h"
-#include "lock.h"
-#include "pthread_impl.h"
-#include "fork_impl.h"
+#include "core/libc.h"
+#include "sync/lock.h"
+#include "thread/pthread_impl.h"
+#include "process/fork_impl.h"
 
 static volatile int *const dummy_lockptr = 0;
 

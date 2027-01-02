@@ -7,10 +7,10 @@
 #include <string.h>
 #include <stdint.h>
 
-#include "stdio_impl.h"
-#include "shgetc.h"
-#include "intscan.h"
-#include "floatscan.h"
+#include "stdio/stdio_impl.h"
+#include "stdio/shgetc.h"
+#include "scan/intscan.h"
+#include "scan/floatscan.h"
 
 #define SIZE_hh -2
 #define SIZE_h  -1

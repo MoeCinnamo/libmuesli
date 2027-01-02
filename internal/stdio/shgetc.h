@@ -1,4 +1,4 @@
-#include "stdio_impl.h"
+#include "stdio/stdio_impl.h"
 
 /* Scan helper "stdio" functions for use by scanf-family and strto*-family
  * functions. These accept either a valid stdio FILE, or a minimal pseudo

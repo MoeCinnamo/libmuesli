@@ -1,7 +1,7 @@
 #include <stdlib.h>
-#include "shgetc.h"
-#include "floatscan.h"
-#include "stdio_impl.h"
+#include "stdio/shgetc.h"
+#include "scan/floatscan.h"
+#include "stdio/stdio_impl.h"
 
 static long double strtox(const char *s, char **p, int prec)
 {

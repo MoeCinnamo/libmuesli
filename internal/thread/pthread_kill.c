@@ -1,5 +1,5 @@
-#include "pthread_impl.h"
-#include "lock.h"
+#include "thread/pthread_impl.h"
+#include "sync/lock.h"
 
 int pthread_kill(pthread_t t, int sig)
 {

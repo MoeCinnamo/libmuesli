@@ -1,5 +1,5 @@
 #include <sys/time.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int setitimer(int which, const struct itimerval *restrict new, struct itimerval *restrict old)
 {

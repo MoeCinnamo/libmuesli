@@ -10,6 +10,7 @@ set -eu
 
 TARGET_CFLAGS=${TARGET_CFLAGS:-}
 TARGET_QEMU_CPU=${TARGET_QEMU_CPU:-}
+MUESLI_CFLAGS=${MUESLI_CFLAGS:-$TARGET_CFLAGS}
 JOBS=${JOBS:-2}
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
 # Keep the ABI reference independent from the Muesli project version.
@@ -67,7 +68,7 @@ mkdir "$MUESLI_BUILD"
 (
 	cd "$MUESLI_BUILD"
 	CC="$TARGET_CC" AR="$TARGET_AR" RANLIB="$TARGET_RANLIB" \
-		CFLAGS="$TARGET_CFLAGS" \
+		CFLAGS="$MUESLI_CFLAGS" \
 		"$ROOT/configure" \
 		--srcdir="$ROOT" \
 		--target="$TARGET_TRIPLET" \
@@ -97,16 +98,33 @@ rm -f "$LOADER_PATH"
 ln -s ../usr/lib/libc.so "$LOADER_PATH"
 test -e "$LOADER_PATH"
 
+if test -n "${COVERAGE_OUTPUT:-}"; then
+	TEST_DIR=$MUESLI_BUILD
+	TEST_DSO_ARG=$TEST_DSO
+else
+	TEST_DIR=$WORK
+	TEST_DSO_ARG="./$(basename "$TEST_DSO")"
+fi
+
 (
-	cd "$WORK"
+	cd "$TEST_DIR"
 	if test -n "$TARGET_QEMU_CPU"; then
 		"$TARGET_QEMU" -cpu "$TARGET_QEMU_CPU" -L "$MUESLI_ROOT" \
-			"$TEST_APP" "./$(basename "$TEST_DSO")"
+			"$TEST_APP" "$TEST_DSO_ARG"
 	else
 		"$TARGET_QEMU" -L "$MUESLI_ROOT" \
-			"$TEST_APP" "./$(basename "$TEST_DSO")"
+			"$TEST_APP" "$TEST_DSO_ARG"
 	fi
 )
+
+if test -n "${COVERAGE_OUTPUT:-}"; then
+	mkdir -p "$COVERAGE_OUTPUT"
+	gcovr --root "$ROOT" \
+		--object-directory "$MUESLI_BUILD/build/obj" \
+		--html-details "$COVERAGE_OUTPUT/index.html" \
+		--xml-pretty --xml "$COVERAGE_OUTPUT/coverage.xml" \
+		--print-summary
+fi
 
 if test -n "${PACKAGE_OUTPUT:-}"; then
 	PACKAGE_ROOT="$WORK/package-root"

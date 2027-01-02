@@ -1,6 +1,6 @@
 #include <time.h>
 #include <stdint.h>
-#include "pthread_impl.h"
+#include "thread/pthread_impl.h"
 
 /* This assumes that a check for the
    template size has already been made */

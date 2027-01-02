@@ -4,7 +4,7 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include <ifaddrs.h>
-#include <syscall.h>
+#include <syscall/syscall.h>
 #include <net/if.h>
 #include <netinet/in.h>
 #include "netlink.h"

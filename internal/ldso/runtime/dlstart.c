@@ -1,6 +1,6 @@
 #include <stddef.h>
-#include "dynlink.h"
-#include "libc.h"
+#include "ldso/dynlink.h"
+#include "core/libc.h"
 
 #ifndef START
 #define START "_dlstart"

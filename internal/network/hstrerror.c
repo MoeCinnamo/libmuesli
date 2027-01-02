@@ -1,6 +1,6 @@
 #define _GNU_SOURCE
 #include <netdb.h>
-#include "locale_impl.h"
+#include "locale/locale_impl.h"
 
 static const char msgs[] =
 	"Host not found\0"

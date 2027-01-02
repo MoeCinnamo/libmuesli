@@ -3,8 +3,8 @@
 
 #include <locale.h>
 #include <stdlib.h>
-#include "libc.h"
-#include "pthread_impl.h"
+#include "core/libc.h"
+#include "thread/pthread_impl.h"
 
 #define LOCALE_NAME_MAX 23
 

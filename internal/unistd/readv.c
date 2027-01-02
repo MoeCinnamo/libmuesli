@@ -1,5 +1,5 @@
 #include <sys/uio.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 ssize_t readv(int fd, const struct iovec *iov, int count)
 {

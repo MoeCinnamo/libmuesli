@@ -1,6 +1,6 @@
-#include "stdio_impl.h"
-#include "intscan.h"
-#include "shgetc.h"
+#include "stdio/stdio_impl.h"
+#include "scan/intscan.h"
+#include "stdio/shgetc.h"
 #include <inttypes.h>
 #include <limits.h>
 #include <ctype.h>

@@ -1,4 +1,4 @@
-#include "stdio_impl.h"
+#include "stdio/stdio_impl.h"
 
 /* This function assumes it will never be called if there is already
  * data buffered for reading. */

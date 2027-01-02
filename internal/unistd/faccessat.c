@@ -1,8 +1,8 @@
 #include <unistd.h>
 #include <fcntl.h>
 #include <sys/wait.h>
-#include "syscall.h"
-#include "pthread_impl.h"
+#include "syscall/syscall.h"
+#include "thread/pthread_impl.h"
 
 struct ctx {
 	int fd;

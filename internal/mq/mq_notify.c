@@ -5,7 +5,7 @@
 #include <signal.h>
 #include <unistd.h>
 #include <semaphore.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 struct args {
 	sem_t sem;

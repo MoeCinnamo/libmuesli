@@ -1,6 +1,6 @@
 #define _GNU_SOURCE
 #include <sched.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int setns(int fd, int nstype)
 {

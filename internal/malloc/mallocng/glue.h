@@ -7,11 +7,11 @@
 #include <unistd.h>
 #include <elf.h>
 #include <string.h>
-#include "atomic.h"
-#include "syscall.h"
-#include "libc.h"
-#include "lock.h"
-#include "dynlink.h"
+#include "sync/atomic.h"
+#include "syscall/syscall.h"
+#include "core/libc.h"
+#include "sync/lock.h"
+#include "ldso/dynlink.h"
 
 // use macros to appropriately namespace these.
 #define size_classes __malloc_size_classes

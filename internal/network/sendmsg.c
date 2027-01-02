@@ -2,7 +2,7 @@
 #include <limits.h>
 #include <string.h>
 #include <errno.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 ssize_t sendmsg(int fd, const struct msghdr *msg, int flags)
 {

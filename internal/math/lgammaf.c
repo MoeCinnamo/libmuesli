@@ -1,5 +1,5 @@
 #include <math.h>
-#include "libm.h"
+#include "math/libm.h"
 
 float lgammaf(float x)
 {

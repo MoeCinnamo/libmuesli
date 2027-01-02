@@ -1,7 +1,7 @@
 #define _GNU_SOURCE
 #include <string.h>
-#include "pthread_impl.h"
-#include "syscall.h"
+#include "thread/pthread_impl.h"
+#include "syscall/syscall.h"
 
 hidden long __cancel(), __syscall_cp_asm(), __syscall_cp_c();
 

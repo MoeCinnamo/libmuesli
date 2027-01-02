@@ -7,7 +7,7 @@
 
 #include <math.h>
 #include <stdint.h>
-#include "libm.h"
+#include "math/libm.h"
 #include "exp_data.h"
 
 #define N (1 << EXP_TABLE_BITS)

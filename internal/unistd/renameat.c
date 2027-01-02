@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int renameat(int oldfd, const char *old, int newfd, const char *new)
 {

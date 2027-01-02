@@ -1,4 +1,4 @@
-#include "syscall.h"
+#include "syscall/syscall.h"
 #include <sys/fanotify.h>
 
 int fanotify_init(unsigned flags, unsigned event_f_flags)

@@ -1,7 +1,7 @@
 #define _GNU_SOURCE
 #include <unistd.h>
-#include "syscall.h"
-#include "libc.h"
+#include "syscall/syscall.h"
+#include "core/libc.h"
 
 int setresgid(gid_t rgid, gid_t egid, gid_t sgid)
 {

@@ -1,4 +1,4 @@
-#include "stdio_impl.h"
+#include "stdio/stdio_impl.h"
 #include <errno.h>
 
 int __fseeko_unlocked(FILE *f, off_t off, int whence)

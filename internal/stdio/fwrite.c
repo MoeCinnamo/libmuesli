@@ -1,4 +1,4 @@
-#include "stdio_impl.h"
+#include "stdio/stdio_impl.h"
 #include <string.h>
 
 size_t __fwritex(const unsigned char *restrict s, size_t l, FILE *restrict f)

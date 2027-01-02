@@ -1,5 +1,5 @@
 #include <dlfcn.h>
-#include "dynlink.h"
+#include "ldso/dynlink.h"
 
 void *dlsym(void *restrict p, const char *restrict s)
 {

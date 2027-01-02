@@ -1,8 +1,8 @@
 #include <time.h>
 #include <stdio.h>
 #include <langinfo.h>
-#include "locale_impl.h"
-#include "atomic.h"
+#include "locale/locale_impl.h"
+#include "sync/atomic.h"
 
 char *__asctime_r(const struct tm *restrict tm, char *restrict buf)
 {

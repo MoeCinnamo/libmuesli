@@ -1,5 +1,5 @@
-#include "pthread_impl.h"
-#include "atomic.h"
+#include "thread/pthread_impl.h"
+#include "sync/atomic.h"
 
 int pthread_mutex_consistent(pthread_mutex_t *m)
 {

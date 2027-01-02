@@ -1,6 +1,6 @@
 #include <semaphore.h>
 #include <limits.h>
-#include "pthread_impl.h"
+#include "thread/pthread_impl.h"
 
 static void cleanup(void *p)
 {

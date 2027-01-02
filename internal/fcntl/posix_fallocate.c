@@ -1,5 +1,5 @@
 #include <fcntl.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int posix_fallocate(int fd, off_t base, off_t len)
 {

@@ -1,6 +1,6 @@
 #define _GNU_SOURCE
 #include <stdlib.h>
-#include "libc.h"
+#include "core/libc.h"
 
 char *secure_getenv(const char *name)
 {

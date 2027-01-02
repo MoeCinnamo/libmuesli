@@ -9,9 +9,9 @@
 #include <pthread.h>
 #include <errno.h>
 #include <fcntl.h>
-#include "lock.h"
-#include "fork_impl.h"
-#include "locale_impl.h"
+#include "sync/lock.h"
+#include "process/fork_impl.h"
+#include "locale/locale_impl.h"
 
 static volatile int lock[1];
 static char log_ident[32];

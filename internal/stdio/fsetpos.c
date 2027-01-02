@@ -1,4 +1,4 @@
-#include "stdio_impl.h"
+#include "stdio/stdio_impl.h"
 
 int fsetpos(FILE *f, const fpos_t *pos)
 {

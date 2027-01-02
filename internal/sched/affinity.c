@@ -1,8 +1,8 @@
 #define _GNU_SOURCE
 #include <sched.h>
 #include <string.h>
-#include "pthread_impl.h"
-#include "syscall.h"
+#include "thread/pthread_impl.h"
+#include "syscall/syscall.h"
 
 int sched_setaffinity(pid_t tid, size_t size, const cpu_set_t *set)
 {

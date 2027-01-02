@@ -1,6 +1,6 @@
 #define _GNU_SOURCE
 #include <dlfcn.h>
-#include "dynlink.h"
+#include "ldso/dynlink.h"
 
 int dlinfo(void *dso, int req, void *res)
 {

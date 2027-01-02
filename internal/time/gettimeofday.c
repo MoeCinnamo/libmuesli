@@ -1,6 +1,6 @@
 #include <time.h>
 #include <sys/time.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int gettimeofday(struct timeval *restrict tv, void *restrict tz)
 {

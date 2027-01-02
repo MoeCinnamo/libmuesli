@@ -1,6 +1,6 @@
 #include <string.h>
 #include <locale.h>
-#include "locale_impl.h"
+#include "locale/locale_impl.h"
 
 /* collate only by code points */
 size_t __strxfrm_l(char *restrict dest, const char *restrict src, size_t n, locale_t loc)

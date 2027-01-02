@@ -5,7 +5,7 @@
 
 #include <math.h>
 #include <stdint.h>
-#include "libm.h"
+#include "math/libm.h"
 #include "exp2f_data.h"
 #include "powf_data.h"
 

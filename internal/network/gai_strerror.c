@@ -1,5 +1,5 @@
 #include <netdb.h>
-#include "locale_impl.h"
+#include "locale/locale_impl.h"
 
 static const char msgs[] =
 	"Invalid flags\0"

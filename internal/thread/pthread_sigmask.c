@@ -1,6 +1,6 @@
 #include <signal.h>
 #include <errno.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int pthread_sigmask(int how, const sigset_t *restrict set, sigset_t *restrict old)
 {

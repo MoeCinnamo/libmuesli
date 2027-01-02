@@ -1,5 +1,5 @@
 #include <sys/sysinfo.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int __lsysinfo(struct sysinfo *info)
 {

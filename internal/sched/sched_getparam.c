@@ -1,6 +1,6 @@
 #include <sched.h>
 #include <errno.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int sched_getparam(pid_t pid, struct sched_param *param)
 {

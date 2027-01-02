@@ -1,6 +1,6 @@
 #define _GNU_SOURCE
 #include <fcntl.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 ssize_t tee(int src, int dest, size_t len, unsigned flags)
 {

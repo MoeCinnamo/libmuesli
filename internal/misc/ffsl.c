@@ -1,5 +1,5 @@
 #include <strings.h>
-#include "atomic.h"
+#include "sync/atomic.h"
 
 int ffsl(long i)
 {

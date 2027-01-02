@@ -1,10 +1,10 @@
-#include "stdio_impl.h"
+#include "stdio/stdio_impl.h"
 #include <errno.h>
 #include <string.h>
 #include <stdlib.h>
 #include <stddef.h>
 #include <inttypes.h>
-#include "libc.h"
+#include "core/libc.h"
 
 struct cookie {
 	size_t pos, len, size;

@@ -196,6 +196,39 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+  coverage:
+    name: x86_64 code coverage
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - name: Install compiler, emulator, and coverage reporter
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y \
+            build-essential binutils curl gnupg qemu-user gcovr
+
+      - name: Build instrumented Muesli and generate coverage report
+        env:
+          TARGET_TRIPLET: x86_64-linux-gnu
+          TARGET_CC: gcc
+          TARGET_AR: ar
+          TARGET_RANLIB: ranlib
+          TARGET_QEMU: qemu-x86_64
+          TARGET_QEMU_CPU: ""
+          TARGET_CFLAGS: ""
+          MUESLI_CFLAGS: -O0 --coverage
+          COVERAGE_OUTPUT: ${{ runner.temp }}/muesli-coverage
+        run: sh scripts/tests/run-musl-compat.sh
+
+      - name: Upload code coverage report
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: coverage-report-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/muesli-coverage
+          if-no-files-found: error
+          retention-days: 14
+
   package:
     name: Assemble workflow packages
     needs: build-and-run

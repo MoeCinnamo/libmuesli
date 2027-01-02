@@ -1,5 +1,5 @@
-#include "stdio_impl.h"
-#include "pthread_impl.h"
+#include "stdio/stdio_impl.h"
+#include "thread/pthread_impl.h"
 
 void funlockfile(FILE *f)
 {

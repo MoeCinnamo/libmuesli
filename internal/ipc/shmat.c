@@ -1,5 +1,5 @@
 #include <sys/shm.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 #include "ipc.h"
 
 #ifndef SYS_ipc

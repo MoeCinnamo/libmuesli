@@ -1,8 +1,8 @@
-#include "pthread_impl.h"
-#include "atomic.h"
-#include "syscall.h"
+#include "thread/pthread_impl.h"
+#include "sync/atomic.h"
+#include "syscall/syscall.h"
 /* cheat and reuse CRTJMP macro from dynlink code */
-#include "dynlink.h"
+#include "ldso/dynlink.h"
 
 static void *unmap_base;
 static size_t unmap_size;

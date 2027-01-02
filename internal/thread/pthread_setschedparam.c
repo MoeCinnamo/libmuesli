@@ -1,5 +1,5 @@
-#include "pthread_impl.h"
-#include "lock.h"
+#include "thread/pthread_impl.h"
+#include "sync/lock.h"
 
 int pthread_setschedparam(pthread_t t, int policy, const struct sched_param *param)
 {

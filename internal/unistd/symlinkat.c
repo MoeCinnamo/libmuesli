@@ -1,5 +1,5 @@
 #include <unistd.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int symlinkat(const char *existing, int fd, const char *new)
 {

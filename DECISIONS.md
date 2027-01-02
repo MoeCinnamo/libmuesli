@@ -2,7 +2,70 @@
 
 ## Index
 
+- ADR-002: Internal package boundaries and coverage reporting
 - ADR-001: Multi-architecture runtime and musl ABI verification
+
+## ADR-002: Internal package boundaries and coverage reporting
+
+Date: 2027-01-02
+
+Status: Accepted
+
+### Context
+
+Muesli retains musl's configure and Make build system, but private
+implementation files need package boundaries that make ownership clear.
+Moving source files must not change the public libc interface, architecture
+paths, or musl-compatible outputs. CI also needs an observable coverage
+artifact without presenting runtime compatibility coverage as complete
+unit-test coverage.
+
+### Decision
+
+Group private `.c` files and their implementation headers by responsibility
+under `internal/<module>/`; do not keep implementation `.c` or `.h` files
+directly in the `internal/` root. Keep build-only forwarding headers under
+`internal/include/`. Preserve the existing architecture-specific sources and
+musl configure/Make build flow.
+
+Place white-box tests under the owning package's
+`internal/<module>/tests/` directory and name each C test `*.test.c`. Keep
+black-box tests under root `tests/<module>/`, with shell runners under
+`scripts/tests/`.
+
+Add a separate x86_64 GitHub Actions job that builds Muesli with GCC coverage
+instrumentation, runs the existing musl ABI compatibility test through the
+Muesli loader, and uploads gcovr HTML and XML output as a workflow artifact
+with a 14-day retention period. Keep this report separate from architecture
+packages and GitHub Release assets.
+
+### Rationale
+
+Responsibility-based directories keep related implementation and private
+interfaces together while preserving the upstream build's wildcard source
+discovery. Dedicated test locations distinguish package-level white-box
+checks from consumer-facing compatibility checks. Running the established
+musl-built program against an instrumented Muesli shared library provides
+coverage evidence for exercised runtime paths without creating a second test
+harness or changing production build outputs.
+
+### Alternatives
+
+- Keep shared private headers at the `internal/` root: rejected because it
+  obscures ownership and encourages package-agnostic includes.
+- Put white-box and black-box tests together: rejected because they have
+  different access and validation boundaries.
+- Include coverage reports in release packages: rejected because reports are
+  CI diagnostics, not runtime deliverables.
+
+### Trade-offs and risks
+
+The current report covers only code reached by the x86_64 compatibility test;
+it does not measure every function, architecture, or white-box test. GCC
+coverage instrumentation is limited to this CI job and must not leak into
+release artifacts. The existing wildcard build discovery means moving a
+source file can silently change target selection if its module path is
+outside the Makefile's source search pattern.
 
 ## ADR-001: Multi-architecture runtime and musl ABI verification
 
@@ -34,8 +97,8 @@ Actions dependencies use explicit version tags rather than commit hashes.
 Libc implementation modules and allocator sources are organized directly
 under `internal/<module>/`. Compatibility code, startup-object sources, and
 dynamic-linker code live in `internal/compat/`, `internal/crt/`, and
-`internal/ldso/`, respectively. Shared private headers are at the root of
-`internal/`, with additional private headers under `internal/include/`.
+`internal/ldso/`, respectively. Private headers are kept with their owning
+modules; build-only forwarding headers remain under `internal/include/`.
 Public headers remain under `include/`, and architecture-specific ABI
 definitions and implementation paths remain under `arch/`.
 
@@ -64,9 +127,9 @@ little-endian cross compiler required by that matrix entry. PowerPC cross
 compilers may default to a `long double` representation that does not match
 musl's headers, so both PowerPC targets use the supported binary64 mode
 consistently for the upstream reference, Muesli, and test executables.
-Keeping private implementation modules directly under one internal boundary
-while grouping them by responsibility makes package ownership visible without
-changing public headers, architecture ABI paths, installed names, or
+Keeping private implementation modules under one internal boundary while
+grouping source and headers by responsibility makes package ownership visible
+without changing public headers, architecture ABI paths, installed names, or
 musl-compatible build outputs.
 Launching through the interpreter path in a staged Muesli root tests the
 normal dynamic execution path rather than merely invoking a compiler or

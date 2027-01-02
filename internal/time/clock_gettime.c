@@ -1,8 +1,8 @@
 #include <time.h>
 #include <errno.h>
 #include <stdint.h>
-#include "syscall.h"
-#include "atomic.h"
+#include "syscall/syscall.h"
+#include "sync/atomic.h"
 
 #ifdef VDSO_CGT_SYM
 

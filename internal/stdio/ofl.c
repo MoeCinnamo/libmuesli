@@ -1,6 +1,6 @@
-#include "stdio_impl.h"
-#include "lock.h"
-#include "fork_impl.h"
+#include "stdio/stdio_impl.h"
+#include "sync/lock.h"
+#include "process/fork_impl.h"
 
 static FILE *ofl_head;
 static volatile int ofl_lock[1];

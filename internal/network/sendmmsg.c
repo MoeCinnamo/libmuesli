@@ -2,7 +2,7 @@
 #include <sys/socket.h>
 #include <limits.h>
 #include <errno.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int sendmmsg(int fd, struct mmsghdr *msgvec, unsigned int vlen, unsigned int flags)
 {

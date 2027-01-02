@@ -1,5 +1,5 @@
 #include <sys/random.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 ssize_t getrandom(void *buf, size_t buflen, unsigned flags)
 {

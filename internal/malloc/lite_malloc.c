@@ -3,10 +3,10 @@
 #include <limits.h>
 #include <errno.h>
 #include <sys/mman.h>
-#include "libc.h"
-#include "lock.h"
-#include "syscall.h"
-#include "fork_impl.h"
+#include "core/libc.h"
+#include "sync/lock.h"
+#include "syscall/syscall.h"
+#include "process/fork_impl.h"
 
 #define ALIGN 16
 

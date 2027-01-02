@@ -1,4 +1,4 @@
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int pivot_root(const char *new, const char *old)
 {

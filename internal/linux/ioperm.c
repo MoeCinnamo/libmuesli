@@ -1,4 +1,4 @@
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 #ifdef SYS_ioperm
 #include <sys/io.h>

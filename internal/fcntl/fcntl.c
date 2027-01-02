@@ -2,7 +2,7 @@
 #include <fcntl.h>
 #include <stdarg.h>
 #include <errno.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int fcntl(int fd, int cmd, ...)
 {

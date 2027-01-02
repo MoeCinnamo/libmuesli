@@ -1,6 +1,6 @@
 #include <semaphore.h>
 #include <limits.h>
-#include "pthread_impl.h"
+#include "thread/pthread_impl.h"
 
 int sem_trywait(sem_t *sem)
 {

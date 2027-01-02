@@ -19,10 +19,10 @@
 #include <dlfcn.h>
 #include <semaphore.h>
 #include <sys/membarrier.h>
-#include "pthread_impl.h"
-#include "fork_impl.h"
-#include "libc.h"
-#include "dynlink.h"
+#include "thread/pthread_impl.h"
+#include "process/fork_impl.h"
+#include "core/libc.h"
+#include "ldso/dynlink.h"
 
 static size_t ldso_page_size;
 /* libc.h may have defined a macro for dynamic PAGE_SIZE already, but

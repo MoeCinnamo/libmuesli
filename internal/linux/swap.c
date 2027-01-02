@@ -1,5 +1,5 @@
 #include <sys/swap.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int swapon(const char *path, int flags)
 {

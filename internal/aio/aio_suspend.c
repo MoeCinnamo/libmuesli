@@ -1,9 +1,9 @@
 #include <aio.h>
 #include <errno.h>
 #include <time.h>
-#include "atomic.h"
-#include "pthread_impl.h"
-#include "aio_impl.h"
+#include "sync/atomic.h"
+#include "thread/pthread_impl.h"
+#include "aio/aio_impl.h"
 
 int aio_suspend(const struct aiocb *const cbs[], int cnt, const struct timespec *ts)
 {

@@ -1,6 +1,6 @@
 #include <sys/prctl.h>
 #include <stdarg.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int prctl(int op, ...)
 {

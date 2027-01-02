@@ -2,7 +2,7 @@
 #include <sys/socket.h>
 #include <errno.h>
 #include <fcntl.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int accept4(int fd, struct sockaddr *restrict addr, socklen_t *restrict len, int flg)
 {

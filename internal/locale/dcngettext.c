@@ -6,11 +6,11 @@
 #include <sys/stat.h>
 #include <sys/mman.h>
 #include <ctype.h>
-#include "locale_impl.h"
-#include "atomic.h"
+#include "locale/locale_impl.h"
+#include "sync/atomic.h"
 #include "pleval.h"
-#include "lock.h"
-#include "fork_impl.h"
+#include "sync/lock.h"
+#include "process/fork_impl.h"
 
 #define malloc __libc_malloc
 #define calloc __libc_calloc

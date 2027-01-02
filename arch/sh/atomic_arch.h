@@ -1,4 +1,4 @@
-#include "libc.h"
+#include "core/libc.h"
 
 #if defined(__SH4A__)
 

@@ -1,11 +1,11 @@
 #include <signal.h>
 #include <errno.h>
 #include <string.h>
-#include "syscall.h"
-#include "pthread_impl.h"
-#include "libc.h"
-#include "lock.h"
-#include "ksigaction.h"
+#include "syscall/syscall.h"
+#include "thread/pthread_impl.h"
+#include "core/libc.h"
+#include "sync/lock.h"
+#include "signal/ksigaction.h"
 
 static int unmask_done;
 static unsigned long handler_set[_NSIG/(8*sizeof(long))];

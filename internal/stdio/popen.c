@@ -3,8 +3,8 @@
 #include <errno.h>
 #include <string.h>
 #include <spawn.h>
-#include "stdio_impl.h"
-#include "syscall.h"
+#include "stdio/stdio_impl.h"
+#include "syscall/syscall.h"
 
 extern char **__environ;
 

@@ -1,8 +1,8 @@
 #define _GNU_SOURCE
 #include <errno.h>
 #include <sched.h>
-#include "syscall.h"
-#include "atomic.h"
+#include "syscall/syscall.h"
+#include "sync/atomic.h"
 
 #ifdef VDSO_GETCPU_SYM
 

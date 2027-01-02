@@ -1,5 +1,5 @@
 #include <unistd.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 off_t __lseek(int fd, off_t offset, int whence)
 {

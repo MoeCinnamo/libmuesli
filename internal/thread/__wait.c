@@ -1,4 +1,4 @@
-#include "pthread_impl.h"
+#include "thread/pthread_impl.h"
 
 void __wait(volatile int *addr, volatile int *waiters, int val, int priv)
 {

@@ -1,4 +1,4 @@
-#include "pthread_impl.h"
+#include "thread/pthread_impl.h"
 
 int pthread_attr_setstack(pthread_attr_t *a, void *addr, size_t size)
 {

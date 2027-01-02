@@ -12,8 +12,8 @@
 #include <errno.h>
 #include <resolv.h>
 #include "lookup.h"
-#include "stdio_impl.h"
-#include "syscall.h"
+#include "stdio/stdio_impl.h"
+#include "syscall/syscall.h"
 
 static int is_valid_hostname(const char *host)
 {

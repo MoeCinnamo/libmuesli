@@ -1,6 +1,6 @@
 #include <errno.h>
-#include "syscall.h"
-#include "atomic.h"
+#include "syscall/syscall.h"
+#include "sync/atomic.h"
 
 #ifdef SYS_cacheflush
 int _flush_cache(void *addr, int len, int op)

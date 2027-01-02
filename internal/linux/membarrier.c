@@ -2,8 +2,8 @@
 #include <semaphore.h>
 #include <signal.h>
 #include <string.h>
-#include "pthread_impl.h"
-#include "syscall.h"
+#include "thread/pthread_impl.h"
+#include "syscall/syscall.h"
 
 static void dummy_0(void)
 {

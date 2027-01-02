@@ -1,7 +1,7 @@
 #define _GNU_SOURCE
 #include <sys/stat.h>
 #include <string.h>
-#include <syscall.h>
+#include <syscall/syscall.h>
 #include <sys/sysmacros.h>
 #include <errno.h>
 

@@ -1,9 +1,9 @@
 #include <stdlib.h>
 #include <stdint.h>
-#include "libc.h"
-#include "pthread_impl.h"
-#include "atomic.h"
-#include "syscall.h"
+#include "core/libc.h"
+#include "thread/pthread_impl.h"
+#include "sync/atomic.h"
+#include "syscall/syscall.h"
 
 static void dummy()
 {

@@ -1,5 +1,5 @@
 #include <time.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int clock_getres(clockid_t clk, struct timespec *ts)
 {

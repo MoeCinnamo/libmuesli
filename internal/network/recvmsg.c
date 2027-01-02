@@ -3,7 +3,7 @@
 #include <time.h>
 #include <sys/time.h>
 #include <string.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 hidden void __convert_scm_timestamps(struct msghdr *, socklen_t);
 

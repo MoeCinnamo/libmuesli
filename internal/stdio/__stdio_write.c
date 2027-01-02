@@ -1,4 +1,4 @@
-#include "stdio_impl.h"
+#include "stdio/stdio_impl.h"
 #include <sys/uio.h>
 
 size_t __stdio_write(FILE *f, const unsigned char *buf, size_t len)

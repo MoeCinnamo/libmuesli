@@ -1,6 +1,6 @@
 #include <unistd.h>
 #include <fcntl.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int rmdir(const char *path)
 {

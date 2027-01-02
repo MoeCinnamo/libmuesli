@@ -1,7 +1,7 @@
 #include <errno.h>
 #include <stddef.h>
 #include <string.h>
-#include "locale_impl.h"
+#include "locale/locale_impl.h"
 
 /* mips has one error code outside of the 8-bit range due to a
  * historical typo, so we just remap it. */

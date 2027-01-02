@@ -1,4 +1,4 @@
-#include "stdio_impl.h"
+#include "stdio/stdio_impl.h"
 #include <stdlib.h>
 
 static void dummy(FILE *f) { }

@@ -1,7 +1,7 @@
 #include <elf.h>
 #include <link.h>
-#include "pthread_impl.h"
-#include "libc.h"
+#include "thread/pthread_impl.h"
+#include "core/libc.h"
 
 #define AUX_CNT 38
 

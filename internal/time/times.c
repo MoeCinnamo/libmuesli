@@ -1,5 +1,5 @@
 #include <sys/times.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 clock_t times(struct tms *tms)
 {

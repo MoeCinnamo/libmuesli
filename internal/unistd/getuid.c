@@ -1,5 +1,5 @@
 #include <unistd.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 uid_t getuid(void)
 {

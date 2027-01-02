@@ -45,7 +45,7 @@ START ": \n"
 );
 
 #ifndef SHARED
-#include "fdpic_crt.h"
+#include "crt/fdpic_crt.h"
 #endif
 
 #else

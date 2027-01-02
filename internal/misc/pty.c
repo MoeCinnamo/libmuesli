@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <fcntl.h>
 #include <errno.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int posix_openpt(int flags)
 {

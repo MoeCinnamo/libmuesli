@@ -1,6 +1,6 @@
 #include <unistd.h>
-#include "syscall.h"
-#include "libc.h"
+#include "syscall/syscall.h"
+#include "core/libc.h"
 
 int setuid(uid_t uid)
 {

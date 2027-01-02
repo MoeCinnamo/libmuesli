@@ -1,5 +1,5 @@
 #include <sys/socket.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int connect(int fd, const struct sockaddr *addr, socklen_t len)
 {

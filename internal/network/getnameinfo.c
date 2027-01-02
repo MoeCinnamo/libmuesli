@@ -10,7 +10,7 @@
 #include <ctype.h>
 #include <resolv.h>
 #include "lookup.h"
-#include "stdio_impl.h"
+#include "stdio/stdio_impl.h"
 
 #define PTR_MAX (64 + sizeof ".in-addr.arpa")
 #define RR_PTR 12

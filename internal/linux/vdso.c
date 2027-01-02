@@ -3,8 +3,8 @@
 #include <limits.h>
 #include <stdint.h>
 #include <string.h>
-#include "libc.h"
-#include "syscall.h"
+#include "core/libc.h"
+#include "syscall/syscall.h"
 
 #ifdef VDSO_USEFUL
 

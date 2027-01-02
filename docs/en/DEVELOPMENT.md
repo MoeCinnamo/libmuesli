@@ -12,6 +12,11 @@ changing C code, compile with the intended target toolchain before running
 focused tests. Keep architecture flags consistent between the libc and
 consuming applications.
 
+Keep implementation and private headers together in their functional
+`internal/<module>/` package. Put white-box tests in
+`internal/<module>/tests/<name>.test.c`; black-box tests belong under
+`tests/<module>/` and must exercise installed public/runtime behavior.
+
 The `tests/compat/` sources form a black-box test. The runner
 `scripts/tests/run-musl-compat.sh` expects the target compiler, archiver,
 ranlib, QEMU user-mode executable, and target triplet in its `TARGET_*`
@@ -36,8 +41,12 @@ workflow uploads the combined packages and checksum manifest to that release.
 It does not create a GitHub Release. Manual dispatch also requires a
 prerelease choice, which is applied to the existing release after its assets
 are uploaded; the input defaults to true for the current development version.
-`.github/workflows/codeql.yml` performs C/C++ static analysis; Dependabot
-checks GitHub Actions references weekly.
+
+An independent x86_64 job builds Muesli with GCC coverage instrumentation,
+runs the same musl ABI test, and uploads gcovr HTML and XML reports as a
+separate workflow artifact retained for 14 days. The report is not included
+in architecture packages or GitHub Release assets. Dependabot checks GitHub
+Actions references weekly.
 
 The matrix uses QEMU user mode; all targets run on Ubuntu 26.04 except MIPS
 little-endian, which runs on Ubuntu 24.04. A passing job demonstrates that its

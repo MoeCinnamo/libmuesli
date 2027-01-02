@@ -1,4 +1,4 @@
-#include "libc.h"
+#include "core/libc.h"
 
 struct __libc __libc;
 

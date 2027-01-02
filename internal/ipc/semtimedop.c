@@ -1,7 +1,7 @@
 #define _GNU_SOURCE
 #include <sys/sem.h>
 #include <errno.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 #include "ipc.h"
 
 #define IS32BIT(x) !((x)+0x80000000ULL>>32)

@@ -4,7 +4,7 @@
 #include <sys/ioctl.h>
 #include <string.h>
 #include <errno.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 char *if_indextoname(unsigned index, char *name)
 {

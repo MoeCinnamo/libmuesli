@@ -1,5 +1,5 @@
 #include <signal.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 void (*signal(int sig, void (*func)(int)))(int)
 {

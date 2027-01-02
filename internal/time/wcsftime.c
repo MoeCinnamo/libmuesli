@@ -1,7 +1,7 @@
 #include <wchar.h>
 #include <time.h>
 #include <locale.h>
-#include "locale_impl.h"
+#include "locale/locale_impl.h"
 #include "time_impl.h"
 
 size_t __wcsftime_l(wchar_t *restrict s, size_t n, const wchar_t *restrict f, const struct tm *restrict tm, locale_t loc)

@@ -5,11 +5,11 @@
 #include <stdint.h>
 #include <errno.h>
 #include <sys/mman.h>
-#include "libc.h"
-#include "atomic.h"
-#include "pthread_impl.h"
+#include "core/libc.h"
+#include "sync/atomic.h"
+#include "thread/pthread_impl.h"
 #include "malloc_impl.h"
-#include "fork_impl.h"
+#include "process/fork_impl.h"
 
 #define malloc __libc_malloc_impl
 #define realloc __libc_realloc

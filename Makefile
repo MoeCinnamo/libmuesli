@@ -39,7 +39,16 @@ AOBJS = $(LIBC_OBJS)
 LOBJS = $(LIBC_OBJS:.o=.lo)
 GENH = $(OBJ_DIR)/include/bits/alltypes.h $(OBJ_DIR)/include/bits/syscall.h
 GENH_INT = $(OBJ_DIR)/internal/version.h
-IMPH = $(addprefix $(srcdir)/, internal/stdio_impl.h internal/pthread_impl.h internal/locale_impl.h internal/libc.h)
+IMPH = $(addprefix $(srcdir)/, \
+	internal/aio/aio_impl.h internal/complex/complex_impl.h \
+	internal/core/libc.h internal/crt/fdpic_crt.h \
+	internal/ldso/dynlink.h internal/locale/locale_impl.h \
+	internal/math/libm.h internal/process/fork_impl.h \
+	internal/scan/floatscan.h internal/scan/intscan.h \
+	internal/signal/ksigaction.h internal/stdio/shgetc.h \
+	internal/stdio/stdio_impl.h internal/sync/atomic.h \
+	internal/sync/futex.h internal/sync/lock.h \
+	internal/syscall/syscall.h internal/thread/pthread_impl.h)
 
 LDFLAGS =
 LDFLAGS_AUTO =
@@ -109,9 +118,9 @@ $(OBJ_DIR)/include/bits/syscall.h: $(srcdir)/arch/$(ARCH)/bits/syscall.h.in
 $(OBJ_DIR)/internal/version.h: $(wildcard $(srcdir)/VERSION $(srcdir)/.git)
 	printf '#define VERSION "%s"\n' "$$(cd $(srcdir); sh tools/version.sh)" > $@
 
-$(OBJ_DIR)/internal/version.o $(OBJ_DIR)/internal/version.lo: $(OBJ_DIR)/internal/version.h
+$(OBJ_DIR)/internal/core/version.o $(OBJ_DIR)/internal/core/version.lo: $(OBJ_DIR)/internal/version.h
 
-$(OBJ_DIR)/internal/crt/rcrt1.o $(OBJ_DIR)/internal/ldso/runtime/dlstart.lo $(OBJ_DIR)/internal/ldso/runtime/dynlink.lo: $(srcdir)/internal/dynlink.h $(srcdir)/arch/$(ARCH)/reloc.h
+$(OBJ_DIR)/internal/crt/rcrt1.o $(OBJ_DIR)/internal/ldso/runtime/dlstart.lo $(OBJ_DIR)/internal/ldso/runtime/dynlink.lo: $(srcdir)/internal/ldso/dynlink.h $(srcdir)/arch/$(ARCH)/reloc.h
 
 $(OBJ_DIR)/internal/crt/crt1.o $(OBJ_DIR)/internal/crt/Scrt1.o $(OBJ_DIR)/internal/crt/rcrt1.o $(OBJ_DIR)/internal/ldso/runtime/dlstart.lo: $(srcdir)/arch/$(ARCH)/crt_arch.h
 

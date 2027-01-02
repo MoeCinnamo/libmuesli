@@ -1,7 +1,7 @@
 #include <sys/mman.h>
 #include <fcntl.h>
 #include <sys/stat.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 const char unsigned *__map_file(const char *pathname, size_t *size)
 {

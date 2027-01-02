@@ -1,5 +1,5 @@
-#include "stdio_impl.h"
-#include "aio_impl.h"
+#include "stdio/stdio_impl.h"
+#include "aio/aio_impl.h"
 
 static int dummy(int fd)
 {

@@ -1,5 +1,5 @@
 #include <sys/utsname.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int uname(struct utsname *uts)
 {

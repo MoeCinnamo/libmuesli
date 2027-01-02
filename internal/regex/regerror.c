@@ -1,7 +1,7 @@
 #include <string.h>
 #include <regex.h>
 #include <stdio.h>
-#include "locale_impl.h"
+#include "locale/locale_impl.h"
 
 /* Error message strings for error codes listed in `regex.h'.  This list
    needs to be in sync with the codes listed there, naturally. */

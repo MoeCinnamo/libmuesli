@@ -1,7 +1,7 @@
 #include <stdlib.h>
 #include <stdint.h>
-#include "lock.h"
-#include "fork_impl.h"
+#include "sync/lock.h"
+#include "process/fork_impl.h"
 
 /*
 this code uses the same lagged fibonacci generator as the

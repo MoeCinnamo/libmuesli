@@ -1,7 +1,7 @@
 #include <unistd.h>
 #include <errno.h>
 #include <fcntl.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int pipe2(int fd[2], int flag)
 {

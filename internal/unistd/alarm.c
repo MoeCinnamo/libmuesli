@@ -1,6 +1,6 @@
 #include <unistd.h>
 #include <sys/time.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 unsigned alarm(unsigned seconds)
 {

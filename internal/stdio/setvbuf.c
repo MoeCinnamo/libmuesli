@@ -1,4 +1,4 @@
-#include "stdio_impl.h"
+#include "stdio/stdio_impl.h"
 
 /* The behavior of this function is undefined except when it is the first
  * operation on the stream, so the presence or absence of locking is not

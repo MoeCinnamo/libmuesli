@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <fcntl.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int rename(const char *old, const char *new)
 {

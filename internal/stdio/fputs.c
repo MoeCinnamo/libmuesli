@@ -1,4 +1,4 @@
-#include "stdio_impl.h"
+#include "stdio/stdio_impl.h"
 #include <string.h>
 
 int fputs(const char *restrict s, FILE *restrict f)

@@ -5,7 +5,7 @@
 #include <errno.h>
 #include <stdint.h>
 #include <sys/sysmacros.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 struct statx {
 	uint32_t stx_mask;

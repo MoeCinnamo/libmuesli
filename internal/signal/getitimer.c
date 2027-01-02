@@ -1,5 +1,5 @@
 #include <sys/time.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int getitimer(int which, struct itimerval *old)
 {

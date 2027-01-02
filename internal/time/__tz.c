@@ -5,9 +5,9 @@
 #include <string.h>
 #include <sys/mman.h>
 #include <ctype.h>
-#include "libc.h"
-#include "lock.h"
-#include "fork_impl.h"
+#include "core/libc.h"
+#include "sync/lock.h"
+#include "process/fork_impl.h"
 
 #define malloc __libc_malloc
 #define calloc undef

@@ -1,7 +1,7 @@
 #include <sys/resource.h>
 #include <string.h>
 #include <errno.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int getrusage(int who, struct rusage *ru)
 {

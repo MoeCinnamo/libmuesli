@@ -21,4 +21,4 @@ extern hidden const uint32_t bittab[];
 #define IS_CODEUNIT(c) ((unsigned)(c)-0xdf80 < 0x80)
 
 /* Get inline definition of MB_CUR_MAX. */
-#include "locale_impl.h"
+#include "locale/locale_impl.h"

@@ -2,7 +2,7 @@
 #include <sys/stat.h>
 #include <errno.h>
 #include <fcntl.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int __fstat(int fd, struct stat *st)
 {

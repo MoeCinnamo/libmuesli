@@ -1,5 +1,5 @@
-#include "pthread_impl.h"
-#include "fork_impl.h"
+#include "thread/pthread_impl.h"
+#include "process/fork_impl.h"
 
 volatile size_t __pthread_tsd_size = sizeof(void *) * PTHREAD_KEYS_MAX;
 void *__pthread_tsd_main[PTHREAD_KEYS_MAX] = { 0 };

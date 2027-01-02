@@ -28,7 +28,7 @@
  * Hyperbolic cosine of a complex argument.  See s_ccosh.c for details.
  */
 
-#include "complex_impl.h"
+#include "complex/complex_impl.h"
 
 static const float huge = 0x1p127;
 

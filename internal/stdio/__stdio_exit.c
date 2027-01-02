@@ -1,4 +1,4 @@
-#include "stdio_impl.h"
+#include "stdio/stdio_impl.h"
 
 static FILE *volatile dummy_file = 0;
 weak_alias(dummy_file, __stdin_used);

@@ -1,4 +1,4 @@
-#include "pthread_impl.h"
+#include "thread/pthread_impl.h"
 
 int pthread_barrier_init(pthread_barrier_t *restrict b, const pthread_barrierattr_t *restrict a, unsigned count)
 {

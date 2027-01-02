@@ -1,5 +1,5 @@
 #include <sys/resource.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int setpriority(int which, id_t who, int prio)
 {

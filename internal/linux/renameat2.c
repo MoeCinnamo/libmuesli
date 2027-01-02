@@ -1,6 +1,6 @@
 #define _GNU_SOURCE
 #include <stdio.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int renameat2(int oldfd, const char *old, int newfd, const char *new, unsigned flags)
 {

@@ -1,7 +1,7 @@
 #include <unistd.h>
 #include <signal.h>
-#include "syscall.h"
-#include "libc.h"
+#include "syscall/syscall.h"
+#include "core/libc.h"
 
 struct ctx {
 	int id, eid, sid;

@@ -1,6 +1,6 @@
 #define _GNU_SOURCE
 #include <unistd.h>
-#include "pthread_impl.h"
+#include "thread/pthread_impl.h"
 
 pid_t gettid(void)
 {

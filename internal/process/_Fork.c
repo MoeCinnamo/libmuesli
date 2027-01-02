@@ -1,11 +1,11 @@
 #include <unistd.h>
 #include <signal.h>
-#include "syscall.h"
-#include "libc.h"
-#include "lock.h"
-#include "pthread_impl.h"
-#include "aio_impl.h"
-#include "fork_impl.h"
+#include "syscall/syscall.h"
+#include "core/libc.h"
+#include "sync/lock.h"
+#include "thread/pthread_impl.h"
+#include "aio/aio_impl.h"
+#include "process/fork_impl.h"
 
 static void dummy(int x) { }
 weak_alias(dummy, __aio_atfork);

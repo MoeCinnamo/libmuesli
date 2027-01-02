@@ -1,5 +1,5 @@
 #include <sys/wait.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 #ifndef SYS_wait4
 hidden long __emulate_wait4(int pid, int *status, int options, void *kru, int cp)

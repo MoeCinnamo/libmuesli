@@ -7,7 +7,7 @@
 #include <fcntl.h>
 #include <errno.h>
 #include "lookup.h"
-#include "stdio_impl.h"
+#include "stdio/stdio_impl.h"
 
 int __lookup_serv(struct service buf[static MAXSERVS], const char *name, int proto, int socktype, int flags)
 {

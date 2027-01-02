@@ -1,6 +1,6 @@
 #include <errno.h>
 #include <string.h>
-#include <syscall.h>
+#include <syscall/syscall.h>
 #include <sys/socket.h>
 #include "netlink.h"
 

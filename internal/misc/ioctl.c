@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include <string.h>
 #include <endian.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 #define alignof(t) offsetof(struct { char c; t x; }, x)
 

@@ -1,6 +1,6 @@
 #include <sys/statvfs.h>
 #include <sys/statfs.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 static int __statfs(const char *path, struct statfs *buf)
 {

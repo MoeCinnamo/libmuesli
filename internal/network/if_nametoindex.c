@@ -3,7 +3,7 @@
 #include <sys/socket.h>
 #include <sys/ioctl.h>
 #include <string.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 unsigned if_nametoindex(const char *name)
 {

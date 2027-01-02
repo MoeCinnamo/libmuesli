@@ -1,6 +1,6 @@
 #include <unistd.h>
 #include <fcntl.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int access(const char *filename, int amode)
 {

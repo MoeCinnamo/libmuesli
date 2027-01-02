@@ -1,8 +1,8 @@
 #define _GNU_SOURCE
-#include "pthread_impl.h"
-#include "stdio_impl.h"
-#include "libc.h"
-#include "lock.h"
+#include "thread/pthread_impl.h"
+#include "stdio/stdio_impl.h"
+#include "core/libc.h"
+#include "sync/lock.h"
 #include <sys/mman.h>
 #include <string.h>
 #include <stddef.h>

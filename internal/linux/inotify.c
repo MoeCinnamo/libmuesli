@@ -1,6 +1,6 @@
 #include <sys/inotify.h>
 #include <errno.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int inotify_init()
 {

@@ -1,9 +1,9 @@
 #include <dlfcn.h>
 #include <stdlib.h>
 #include <stdarg.h>
-#include "pthread_impl.h"
-#include "dynlink.h"
-#include "atomic.h"
+#include "thread/pthread_impl.h"
+#include "ldso/dynlink.h"
+#include "sync/atomic.h"
 
 #define malloc __libc_malloc
 #define calloc __libc_calloc

@@ -1,5 +1,5 @@
 #include <sys/personality.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 #ifdef SYS_personality
 int personality(unsigned long persona)
 {

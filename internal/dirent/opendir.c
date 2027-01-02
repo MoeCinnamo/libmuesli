@@ -3,7 +3,7 @@
 #include <fcntl.h>
 #include <stdlib.h>
 #include "__dirent.h"
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 DIR *opendir(const char *name)
 {

@@ -2,7 +2,7 @@
 #include <unistd.h>
 #include <errno.h>
 #include <fcntl.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int __dup3(int old, int new, int flags)
 {

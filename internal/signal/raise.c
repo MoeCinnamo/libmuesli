@@ -1,7 +1,7 @@
 #include <signal.h>
 #include <stdint.h>
-#include "syscall.h"
-#include "pthread_impl.h"
+#include "syscall/syscall.h"
+#include "thread/pthread_impl.h"
 
 int raise(int sig)
 {

@@ -1,7 +1,7 @@
 #include <dirent.h>
 #include <limits.h>
 #include <errno.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 ssize_t posix_getdents(int fd, void *buf, size_t len, int flags)
 {

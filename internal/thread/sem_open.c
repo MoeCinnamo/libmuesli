@@ -11,8 +11,8 @@
 #include <sys/stat.h>
 #include <stdlib.h>
 #include <pthread.h>
-#include "lock.h"
-#include "fork_impl.h"
+#include "sync/lock.h"
+#include "process/fork_impl.h"
 
 #define malloc __libc_malloc
 #define calloc __libc_calloc

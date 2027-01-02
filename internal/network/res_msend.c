@@ -11,8 +11,8 @@
 #include <unistd.h>
 #include <errno.h>
 #include <pthread.h>
-#include "stdio_impl.h"
-#include "syscall.h"
+#include "stdio/stdio_impl.h"
+#include "syscall/syscall.h"
 #include "lookup.h"
 
 static void cleanup(void *p)

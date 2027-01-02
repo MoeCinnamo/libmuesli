@@ -14,7 +14,7 @@
  */
 
 #define _GNU_SOURCE
-#include "libm.h"
+#include "math/libm.h"
 
 float jnf(int n, float x)
 {

@@ -1,4 +1,4 @@
-#include "pthread_impl.h"
+#include "thread/pthread_impl.h"
 
 /* This lock primitive combines a flag (in the sign bit) and a
  * congestion count (= threads inside the critical section, CS) in a

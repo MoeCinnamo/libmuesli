@@ -1,6 +1,6 @@
 #include <mqueue.h>
 #include <errno.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int mq_unlink(const char *name)
 {

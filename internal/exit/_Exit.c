@@ -1,5 +1,5 @@
 #include <stdlib.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 _Noreturn void _Exit(int ec)
 {

@@ -4,7 +4,7 @@
 #include <sys/wait.h>
 #include <spawn.h>
 #include <errno.h>
-#include "pthread_impl.h"
+#include "thread/pthread_impl.h"
 
 extern char **__environ;
 

@@ -1,5 +1,5 @@
 #include <math.h>
-#include "libm.h"
+#include "math/libm.h"
 
 int __signgam = 0;
 

@@ -1,5 +1,5 @@
 #include <sys/file.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int flock(int fd, int op)
 {

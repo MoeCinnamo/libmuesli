@@ -1,5 +1,5 @@
 #include <elf.h>
-#include "libc.h"
+#include "core/libc.h"
 
 #define BITRANGE(a,b) (2*(1UL<<(b))-(1UL<<(a)))
 

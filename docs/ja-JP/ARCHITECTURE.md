@@ -7,19 +7,22 @@ Muesli は musl の configure、Make ビルドシステム、アーキテクチ�
 | パス | 役割 |
 | --- | --- |
 | `internal/<module>/` | 責務ごとに構成した libc 実装モジュールとアロケーターのソース |
+| `internal/core/` | libc の共有状態とバージョン情報 |
 | `internal/compat/` | アーキテクチャごとに選択する互換実装 |
 | `internal/crt/` | ツールチェーン向けにインストールする起動オブジェクトのソース |
 | `internal/ldso/api/` | 動的リンカーの libc エントリーポイント |
 | `internal/ldso/runtime/` | 動的リンカーのランタイム実装 |
-| `internal/include/` | ビルド時に使用する libc 非公開ヘッダー |
-| `internal/` | 共有非公開ヘッダーと中核実装ファイル |
+| `internal/include/` | ビルド専用の転送ヘッダー |
+| `internal/scan/` | stdio と stdlib が共有する整数・浮動小数点スキャナー |
+| `internal/sync/` | atomic、futex、ロックの実装 |
+| `internal/syscall/` | 低レベル syscall インターフェースと結果処理 |
 | `arch/<arch>/` | システムコール、ABI、型、アセンブリ、アーキテクチャ設定 |
 | `arch/generic/` | アーキテクチャ共通の低レベル定義 |
 | `include/` | 外部利用者向けにインストールする libc 公開ヘッダー |
 | `tools/` | configure、ビルド補助プログラム、スクリプト |
 | `build/` | 生成オブジェクト、ライブラリ、`libmuesli` 別名 |
 
-`build/` は生成物用ディレクトリです。公開ヘッダーは `include/` にあり、`internal/` の非公開実装は外部 API ではありません。アーキテクチャ ABI 定義とアーキテクチャ固有のソースパスは引き続き `arch/` に置きます。
+`build/` は生成物用ディレクトリです。`internal/` 直下には実装ファイルを置かず、非公開ヘッダーは所有するパッケージのソースと同じ場所に置きます。パッケージ間の include ではパッケージパスを明示します。ホワイトボックス C テストは `internal/<module>/tests/` に置き、ファイル名を `*.test.c` とします。ブラックボックステストは `tests/<module>/` に置きます。公開ヘッダーは `include/` にあり、`internal/` の非公開実装は外部 API ではありません。アーキテクチャ ABI 定義とアーキテクチャ固有のソースパスは引き続き `arch/` に置きます。
 
 ## アーキテクチャターゲット
 

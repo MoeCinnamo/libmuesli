@@ -2,7 +2,7 @@
 #include <sys/time.h>
 #include <sys/timex.h>
 #include <errno.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int adjtime(const struct timeval *in, struct timeval *out)
 {

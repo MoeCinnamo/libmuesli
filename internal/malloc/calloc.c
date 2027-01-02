@@ -2,7 +2,7 @@
 #include <stdint.h>
 #include <string.h>
 #include <errno.h>
-#include "dynlink.h"
+#include "ldso/dynlink.h"
 
 static size_t mal0_clear(char *p, size_t n)
 {

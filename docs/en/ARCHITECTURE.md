@@ -9,19 +9,26 @@ responsibility.
 | Path | Responsibility |
 | --- | --- |
 | `internal/<module>/` | libc implementation modules and allocator sources, grouped by responsibility |
+| `internal/core/` | process-wide libc state and version data |
 | `internal/compat/` | compatibility implementations selected by architecture |
 | `internal/crt/` | startup-object sources installed for toolchains |
 | `internal/ldso/api/` | dynamic-linker libc entry points |
 | `internal/ldso/runtime/` | dynamic-linker runtime implementation |
-| `internal/include/` | private libc headers used during the build |
-| `internal/` | shared private headers and core implementation files |
+| `internal/include/` | build-only forwarding headers |
+| `internal/scan/` | integer and floating-point scanners shared by stdio and stdlib |
+| `internal/sync/` | atomic, futex, and lock primitives |
+| `internal/syscall/` | raw syscall interface and result handling |
 | `arch/<arch>/` | syscall, ABI, type, assembly, and architecture configuration |
 | `arch/generic/` | architecture-independent low-level definitions |
 | `include/` | public libc headers installed for consumers |
 | `tools/` | configure/build helper programs and scripts |
 | `build/` | generated objects, libraries, and `libmuesli` aliases |
 
-`build/` is generated output. The public headers are under `include/`; private
+`build/` is generated output. The `internal/` root contains no implementation
+files: each private header is kept with its owning package, and package-to-
+package includes name the package explicitly. White-box C tests belong under
+`internal/<module>/tests/` and use the `*.test.c` suffix. Black-box tests stay
+under `tests/<module>/`. The public headers are under `include/`; private
 implementation under `internal/` is not an external API. Architecture-specific
 ABI definitions and source paths remain under `arch/`.
 

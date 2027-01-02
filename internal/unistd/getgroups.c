@@ -1,5 +1,5 @@
 #include <unistd.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int getgroups(int count, gid_t list[])
 {

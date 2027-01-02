@@ -1,5 +1,5 @@
 #include <unistd.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int setpgid(pid_t pid, pid_t pgid)
 {

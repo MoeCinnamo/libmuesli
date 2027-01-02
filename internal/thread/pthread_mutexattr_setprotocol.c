@@ -1,5 +1,5 @@
-#include "pthread_impl.h"
-#include "syscall.h"
+#include "thread/pthread_impl.h"
+#include "syscall/syscall.h"
 
 static volatile int check_pi_result = -1;
 

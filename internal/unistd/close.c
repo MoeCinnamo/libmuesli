@@ -1,7 +1,7 @@
 #include <unistd.h>
 #include <errno.h>
-#include "aio_impl.h"
-#include "syscall.h"
+#include "aio/aio_impl.h"
+#include "syscall/syscall.h"
 
 static int dummy(int fd)
 {

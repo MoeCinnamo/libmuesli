@@ -1,4 +1,4 @@
-#include "stdio_impl.h"
+#include "stdio/stdio_impl.h"
 #include <string.h>
 
 static size_t string_read(FILE *f, unsigned char *buf, size_t len)

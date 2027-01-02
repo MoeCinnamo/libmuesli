@@ -5,7 +5,7 @@
 #include <stdlib.h>
 #include <limits.h>
 #include <stdint.h>
-#include "locale_impl.h"
+#include "locale/locale_impl.h"
 
 #define UTF_32BE    0300
 #define UTF_16LE    0301

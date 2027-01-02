@@ -1,4 +1,4 @@
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 #define IPCOP_semop      1
 #define IPCOP_semget     2

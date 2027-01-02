@@ -1,5 +1,5 @@
 #include <sys/wait.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 pid_t waitpid(pid_t pid, int *status, int options)
 {

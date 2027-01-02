@@ -1,6 +1,6 @@
 #include <sys/msg.h>
 #include <endian.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 #include "ipc.h"
 
 #if __BYTE_ORDER != __BIG_ENDIAN

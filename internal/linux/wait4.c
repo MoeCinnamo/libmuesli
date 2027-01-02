@@ -3,7 +3,7 @@
 #include <sys/resource.h>
 #include <string.h>
 #include <errno.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 pid_t wait4(pid_t pid, int *status, int options, struct rusage *ru)
 {

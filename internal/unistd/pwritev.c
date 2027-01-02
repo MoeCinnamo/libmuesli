@@ -2,7 +2,7 @@
 #include <sys/uio.h>
 #include <unistd.h>
 #include <fcntl.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 ssize_t pwritev(int fd, const struct iovec *iov, int count, off_t ofs)
 {

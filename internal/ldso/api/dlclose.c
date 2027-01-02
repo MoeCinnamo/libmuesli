@@ -1,5 +1,5 @@
 #include <dlfcn.h>
-#include "dynlink.h"
+#include "ldso/dynlink.h"
 
 int dlclose(void *p)
 {

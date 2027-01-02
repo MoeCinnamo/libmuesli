@@ -1,5 +1,5 @@
 #include <sys/mman.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int msync(void *start, size_t len, int flags)
 {

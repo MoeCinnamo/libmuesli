@@ -1,5 +1,5 @@
 #include <mqueue.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int mq_getattr(mqd_t mqd, struct mq_attr *attr)
 {

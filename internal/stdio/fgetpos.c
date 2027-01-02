@@ -1,4 +1,4 @@
-#include "stdio_impl.h"
+#include "stdio/stdio_impl.h"
 
 int fgetpos(FILE *restrict f, fpos_t *restrict pos)
 {

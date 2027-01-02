@@ -1,5 +1,5 @@
 #include <sys/mount.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int mount(const char *special, const char *dir, const char *fstype, unsigned long flags, const void *data)
 {

@@ -4,10 +4,10 @@
 #include <sys/mman.h>
 #include <string.h>
 #include <stddef.h>
-#include "pthread_impl.h"
-#include "libc.h"
-#include "atomic.h"
-#include "syscall.h"
+#include "thread/pthread_impl.h"
+#include "core/libc.h"
+#include "sync/atomic.h"
+#include "syscall/syscall.h"
 
 volatile int __thread_list_lock;
 

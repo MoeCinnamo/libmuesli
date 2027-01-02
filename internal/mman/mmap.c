@@ -3,7 +3,7 @@
 #include <errno.h>
 #include <stdint.h>
 #include <limits.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 static void dummy(void) { }
 weak_alias(dummy, __vm_wait);

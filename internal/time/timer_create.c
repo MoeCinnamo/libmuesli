@@ -2,8 +2,8 @@
 #include <setjmp.h>
 #include <limits.h>
 #include <semaphore.h>
-#include "pthread_impl.h"
-#include "atomic.h"
+#include "thread/pthread_impl.h"
+#include "sync/atomic.h"
 
 struct ksigevent {
 	union sigval sigev_value;

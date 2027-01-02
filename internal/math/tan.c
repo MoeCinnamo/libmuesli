@@ -39,7 +39,7 @@
  *      TRIG(x) returns trig(x) nearly rounded
  */
 
-#include "libm.h"
+#include "math/libm.h"
 
 double tan(double x)
 {

@@ -1,5 +1,5 @@
 #include <sys/msg.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 #include "ipc.h"
 
 int msgsnd(int q, const void *m, size_t len, int flag)

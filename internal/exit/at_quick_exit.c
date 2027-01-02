@@ -1,7 +1,7 @@
 #include <stdlib.h>
-#include "libc.h"
-#include "lock.h"
-#include "fork_impl.h"
+#include "core/libc.h"
+#include "sync/lock.h"
+#include "process/fork_impl.h"
 
 #define COUNT 32
 

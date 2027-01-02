@@ -1,5 +1,5 @@
 #include <netdb.h>
-#include "pthread_impl.h"
+#include "thread/pthread_impl.h"
 
 #undef h_errno
 int h_errno;

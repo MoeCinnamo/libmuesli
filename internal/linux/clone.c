@@ -2,10 +2,10 @@
 #include <stdarg.h>
 #include <unistd.h>
 #include <sched.h>
-#include "pthread_impl.h"
-#include "syscall.h"
-#include "lock.h"
-#include "fork_impl.h"
+#include "thread/pthread_impl.h"
+#include "syscall/syscall.h"
+#include "sync/lock.h"
+#include "process/fork_impl.h"
 
 struct clone_start_args {
 	int (*func)(void *);

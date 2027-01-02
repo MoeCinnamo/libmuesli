@@ -1,5 +1,5 @@
 #include <stdlib.h>
-#include "locale_impl.h"
+#include "locale/locale_impl.h"
 
 #define malloc undef
 #define calloc undef

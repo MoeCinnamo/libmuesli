@@ -1,5 +1,5 @@
 #include <stddef.h>
-#include <dynlink.h>
+#include <ldso/dynlink.h>
 
 ptrdiff_t __tlsdesc_static()
 {

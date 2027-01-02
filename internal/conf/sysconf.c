@@ -5,8 +5,8 @@
 #include <signal.h>
 #include <sys/sysinfo.h>
 #include <sys/auxv.h>
-#include "syscall.h"
-#include "libc.h"
+#include "syscall/syscall.h"
+#include "core/libc.h"
 
 #define JT(x) (-256|(x))
 #define VER JT(1)

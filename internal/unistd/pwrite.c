@@ -2,7 +2,7 @@
 #include <unistd.h>
 #include <sys/uio.h>
 #include <fcntl.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 ssize_t pwrite(int fd, const void *buf, size_t size, off_t ofs)
 {

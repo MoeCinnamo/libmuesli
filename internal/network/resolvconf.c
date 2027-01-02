@@ -1,5 +1,5 @@
 #include "lookup.h"
-#include "stdio_impl.h"
+#include "stdio/stdio_impl.h"
 #include <ctype.h>
 #include <errno.h>
 #include <string.h>

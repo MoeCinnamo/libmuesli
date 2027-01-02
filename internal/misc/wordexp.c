@@ -9,7 +9,7 @@
 #include <signal.h>
 #include <errno.h>
 #include <fcntl.h>
-#include "pthread_impl.h"
+#include "thread/pthread_impl.h"
 
 static void reap(pid_t pid)
 {

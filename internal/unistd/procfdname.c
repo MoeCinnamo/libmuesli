@@ -1,4 +1,4 @@
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 void __procfdname(char *buf, unsigned fd)
 {

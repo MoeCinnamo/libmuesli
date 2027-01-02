@@ -1,7 +1,7 @@
 #include <pthread.h>
 #include <errno.h>
-#include "libc.h"
-#include "lock.h"
+#include "core/libc.h"
+#include "sync/lock.h"
 
 #define malloc __libc_malloc
 #define calloc undef

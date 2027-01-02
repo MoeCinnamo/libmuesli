@@ -1,5 +1,5 @@
 #include <signal.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int sigpending(sigset_t *set)
 {

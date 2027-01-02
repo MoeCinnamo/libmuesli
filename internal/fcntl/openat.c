@@ -1,6 +1,6 @@
 #include <fcntl.h>
 #include <stdarg.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int openat(int fd, const char *filename, int flags, ...)
 {

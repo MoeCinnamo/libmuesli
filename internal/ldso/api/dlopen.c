@@ -1,5 +1,5 @@
 #include <dlfcn.h>
-#include "dynlink.h"
+#include "ldso/dynlink.h"
 
 static void *stub_dlopen(const char *file, int mode)
 {

@@ -1,5 +1,5 @@
 #include <sys/sysinfo.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 #define klong long long
 #define kulong unsigned long long

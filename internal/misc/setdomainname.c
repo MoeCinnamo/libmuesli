@@ -1,6 +1,6 @@
 #define _GNU_SOURCE
 #include <unistd.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int setdomainname(const char *name, size_t len)
 {

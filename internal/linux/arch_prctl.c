@@ -1,4 +1,4 @@
-#include "syscall.h"
+#include "syscall/syscall.h"
 #ifdef SYS_arch_prctl
 int arch_prctl(int code, unsigned long addr)
 {

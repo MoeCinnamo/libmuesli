@@ -5,7 +5,7 @@
 #include <limits.h>
 #include <string.h>
 #include <stdlib.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 #define MAXTRIES 100
 

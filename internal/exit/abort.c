@@ -1,10 +1,10 @@
 #include <stdlib.h>
 #include <signal.h>
-#include "syscall.h"
-#include "pthread_impl.h"
-#include "atomic.h"
-#include "lock.h"
-#include "ksigaction.h"
+#include "syscall/syscall.h"
+#include "thread/pthread_impl.h"
+#include "sync/atomic.h"
+#include "sync/lock.h"
+#include "signal/ksigaction.h"
 
 _Noreturn void abort(void)
 {

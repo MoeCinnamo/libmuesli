@@ -1,5 +1,5 @@
 #include <sched.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int sched_yield()
 {

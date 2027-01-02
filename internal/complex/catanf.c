@@ -53,7 +53,7 @@
  *    IEEE      -10,+10     30000        2.3e-6      5.2e-8
  */
 
-#include "complex_impl.h"
+#include "complex/complex_impl.h"
 
 float complex catanf(float complex z)
 {

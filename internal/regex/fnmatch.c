@@ -18,7 +18,7 @@
 #include <stdlib.h>
 #include <wchar.h>
 #include <wctype.h>
-#include "locale_impl.h"
+#include "locale/locale_impl.h"
 
 #define END 0
 #define UNMATCHABLE -2

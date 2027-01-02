@@ -1,5 +1,5 @@
 #include <threads.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 void thrd_yield()
 {

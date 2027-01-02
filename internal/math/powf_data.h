@@ -5,7 +5,7 @@
 #ifndef _POWF_DATA_H
 #define _POWF_DATA_H
 
-#include "libm.h"
+#include "math/libm.h"
 #include "exp2f_data.h"
 
 #define POWF_LOG2_TABLE_BITS 4

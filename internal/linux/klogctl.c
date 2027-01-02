@@ -1,5 +1,5 @@
 #include <sys/klog.h>
-#include "syscall.h"
+#include "syscall/syscall.h"
 
 int klogctl (int type, char *buf, int len)
 {

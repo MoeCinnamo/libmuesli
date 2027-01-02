@@ -1,5 +1,5 @@
-#include "stdio_impl.h"
-#include "locale_impl.h"
+#include "stdio/stdio_impl.h"
+#include "locale/locale_impl.h"
 #include <wchar.h>
 
 int fputws(const wchar_t *restrict ws, FILE *restrict f)

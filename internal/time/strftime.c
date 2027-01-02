@@ -6,7 +6,7 @@
 #include <ctype.h>
 #include <time.h>
 #include <limits.h>
-#include "locale_impl.h"
+#include "locale/locale_impl.h"
 #include "time_impl.h"
 
 static int is_leap(int y)
