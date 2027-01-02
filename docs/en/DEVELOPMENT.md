@@ -42,10 +42,12 @@ It does not create a GitHub Release. Manual dispatch also requires a
 prerelease choice, which is applied to the existing release after its assets
 are uploaded; the input defaults to true for the current development version.
 
-An independent x86_64 job builds Muesli with GCC coverage instrumentation,
-runs the same musl ABI test, and uploads gcovr HTML and XML reports as a
-separate workflow artifact retained for 14 days. The report is not included
-in architecture packages or GitHub Release assets. Dependabot checks GitHub
+An independent x86_64 job builds the upstream musl reference with GCC and
+Muesli with Clang source-based coverage instrumentation. The coverage-only
+Muesli build links Clang's compiler-rt profile runtime, runs the same musl ABI
+test, and uses `llvm-profdata` and `llvm-cov` to create HTML and LCOV reports.
+The separate workflow artifact is retained for 14 days and is not included in
+architecture packages or GitHub Release assets. Dependabot checks GitHub
 Actions references weekly.
 
 The matrix uses QEMU user mode; all targets run on Ubuntu 26.04 except MIPS

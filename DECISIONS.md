@@ -36,11 +36,14 @@ architecture subdirectory of their owning module (for example,
 `internal/core/i386/`) so the Makefile's architecture replacement rule selects
 them instead of compiling the generic implementation alongside them.
 
-Add a separate x86_64 GitHub Actions job that builds Muesli with GCC coverage
-instrumentation, runs the existing musl ABI compatibility test through the
-Muesli loader, and uploads gcovr HTML and XML output as a workflow artifact
-with a 14-day retention period. Keep this report separate from architecture
-packages and GitHub Release assets.
+Add a separate x86_64 GitHub Actions job that builds the upstream musl
+reference with the target GCC and builds Muesli with Clang source-based
+coverage instrumentation. Link Clang's compiler-rt profile runtime into the
+instrumented Muesli library, run the existing musl ABI compatibility test
+through the Muesli loader, and use `llvm-profdata` and `llvm-cov` to produce
+HTML and LCOV reports. Upload them as a workflow artifact with a 14-day
+retention period, separate from architecture packages and GitHub Release
+assets.
 
 ### Rationale
 
@@ -51,8 +54,9 @@ replacement rule pair an architecture implementation with its generic
 counterpart. Dedicated test locations distinguish package-level white-box
 checks from consumer-facing compatibility checks. Running the established
 musl-built program against an instrumented Muesli shared library provides
-coverage evidence for exercised runtime paths without creating a second test
-harness or changing production build outputs.
+coverage evidence for exercised runtime paths without changing production
+build outputs. Clang's profile runtime avoids linking GCC's host `libgcov`
+into the freestanding libc.
 
 ### Alternatives
 
@@ -66,11 +70,11 @@ harness or changing production build outputs.
 ### Trade-offs and risks
 
 The current report covers only code reached by the x86_64 compatibility test;
-it does not measure every function, architecture, or white-box test. GCC
-coverage instrumentation is limited to this CI job and must not leak into
-release artifacts. The existing wildcard build discovery means moving a
-source file can silently change target selection if its module path is
-outside the Makefile's source search pattern.
+it does not measure every function, architecture, or white-box test. Coverage
+instrumentation and its profile runtime are limited to this CI job and must
+not leak into release artifacts. The existing wildcard build discovery means
+moving a source file can silently change target selection if its module path
+is outside the Makefile's source search pattern.
 
 ## ADR-001: Multi-architecture runtime and musl ABI verification
 

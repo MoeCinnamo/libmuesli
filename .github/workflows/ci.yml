@@ -206,7 +206,15 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y \
-            build-essential binutils curl gnupg qemu-user gcovr
+            build-essential binutils clang llvm libclang-rt-dev \
+            curl gnupg qemu-user
+
+      - name: Configure Clang profile runtime
+        run: |
+          profile_runtime="$(clang --print-runtime-dir)/libclang_rt.profile-x86_64.a"
+          test -s "$profile_runtime"
+          printf 'MUESLI_LIBCC=%s -lgcc -lgcc_eh\n' "$profile_runtime" \
+            >> "$GITHUB_ENV"
 
       - name: Build instrumented Muesli and generate coverage report
         env:
@@ -217,7 +225,8 @@ jobs:
           TARGET_QEMU: qemu-x86_64
           TARGET_QEMU_CPU: ""
           TARGET_CFLAGS: ""
-          MUESLI_CFLAGS: -O0 --coverage
+          MUESLI_CC: clang
+          MUESLI_CFLAGS: -O0 -fprofile-instr-generate -fcoverage-mapping
           COVERAGE_OUTPUT: ${{ runner.temp }}/muesli-coverage
         run: sh scripts/tests/run-musl-compat.sh
 

@@ -10,6 +10,8 @@ set -eu
 
 TARGET_CFLAGS=${TARGET_CFLAGS:-}
 TARGET_QEMU_CPU=${TARGET_QEMU_CPU:-}
+MUESLI_CC=${MUESLI_CC:-$TARGET_CC}
+MUESLI_LIBCC=${MUESLI_LIBCC:-}
 MUESLI_CFLAGS=${MUESLI_CFLAGS:-$TARGET_CFLAGS}
 JOBS=${JOBS:-2}
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
@@ -67,14 +69,15 @@ cp -R "$UPSTREAM_ROOT$UPSTREAM_PREFIX/." "$UPSTREAM_PREFIX/"
 mkdir "$MUESLI_BUILD"
 (
 	cd "$MUESLI_BUILD"
-	CC="$TARGET_CC" AR="$TARGET_AR" RANLIB="$TARGET_RANLIB" \
+	CC="$MUESLI_CC" AR="$TARGET_AR" RANLIB="$TARGET_RANLIB" \
 		CFLAGS="$MUESLI_CFLAGS" \
 		"$ROOT/configure" \
 		--srcdir="$ROOT" \
 		--target="$TARGET_TRIPLET" \
 		--prefix=/usr \
 		--syslibdir=/lib \
-		--enable-wrapper=gcc
+		--enable-wrapper=gcc \
+		"LIBCC=$MUESLI_LIBCC"
 	make -j"$JOBS"
 )
 
@@ -99,6 +102,9 @@ ln -s ../usr/lib/libc.so "$LOADER_PATH"
 test -e "$LOADER_PATH"
 
 if test -n "${COVERAGE_OUTPUT:-}"; then
+	mkdir -p "$COVERAGE_OUTPUT"
+	LLVM_PROFILE_FILE="$COVERAGE_OUTPUT/muesli-%p.profraw"
+	export LLVM_PROFILE_FILE
 	TEST_DIR=$MUESLI_BUILD
 	TEST_DSO_ARG=$TEST_DSO
 else
@@ -118,12 +124,17 @@ fi
 )
 
 if test -n "${COVERAGE_OUTPUT:-}"; then
-	mkdir -p "$COVERAGE_OUTPUT"
-	gcovr --root "$ROOT" \
-		--object-directory "$MUESLI_BUILD/build/obj" \
-		--html-details "$COVERAGE_OUTPUT/index.html" \
-		--xml-pretty --xml "$COVERAGE_OUTPUT/coverage.xml" \
-		--print-summary
+	llvm-profdata merge -sparse "$COVERAGE_OUTPUT"/muesli-*.profraw \
+		-o "$COVERAGE_OUTPUT/muesli.profdata"
+	llvm-cov show "$MUESLI_BUILD/build/libmuesli.so" \
+		--instr-profile="$COVERAGE_OUTPUT/muesli.profdata" \
+		--format=html --output-dir="$COVERAGE_OUTPUT/html"
+	llvm-cov export "$MUESLI_BUILD/build/libmuesli.so" \
+		--instr-profile="$COVERAGE_OUTPUT/muesli.profdata" \
+		--format=lcov > "$COVERAGE_OUTPUT/coverage.lcov"
+	llvm-cov report "$MUESLI_BUILD/build/libmuesli.so" \
+		--instr-profile="$COVERAGE_OUTPUT/muesli.profdata" \
+		> "$COVERAGE_OUTPUT/summary.txt"
 fi
 
 if test -n "${PACKAGE_OUTPUT:-}"; then
