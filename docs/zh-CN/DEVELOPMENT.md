@@ -14,7 +14,7 @@
 
 `.github/workflows/ci.yml` 会在拉取请求、推送到 `master` 以及手动触发时运行。它在架构矩阵中构建静态和动态库、运行 ABI 测试，为每个目标上传暂存包，随后将整合后的架构包和 `SHA256SUMS` 作为工作流产物上传，保留 14 天。MIPS 小端矩阵项使用 Ubuntu 24.04，以提供所需的交叉编译器。GitHub Actions 依赖使用精确版本标签，不使用提交哈希。推送 tag 不会触发 CI。手动触发时必须输入与 `v<VERSION>` 一致且已存在的 GitHub Release 标签；所有矩阵任务通过后，工作流会把整合包和校验清单上传到该 Release，不会创建 GitHub Release。Dependabot 每周检查 GitHub Actions 引用。
 
-矩阵使用 QEMU 用户态执行；除 MIPS 小端在 Ubuntu 24.04 上运行外，其余目标均使用 Ubuntu 26.04。另有独立的 x86_64 任务使用 GCC 构建上游 musl 参照版本，并以 Clang 21 源代码覆盖率插桩构建 Muesli。仅用于覆盖率的 Muesli 构建会链接匹配的 compiler-rt 21 profile runtime、运行相同的 musl ABI 黑盒测试，再通过 `llvm-profdata-21` 和 `llvm-cov-21` 生成 HTML 与 LCOV 报告。报告作为独立工作流产物上传并保留 14 天，不包含在架构包或 GitHub Release 资产中。手动运行时需填写已有 Release 的版本标签及是否为预发布版本；当前开发版默认选择预发布。上传成功后，工作流会将所选状态应用到该 Release，但不会创建 Release。任务通过表示该目标的测试程序实际运行成功；这不代表矩阵之外的架构或真实硬件也已验证。
+矩阵使用 QEMU 用户态执行；除 MIPS 小端在 Ubuntu 24.04 上运行外，其余目标均使用 Ubuntu 26.04。另有独立的 x86_64 任务使用 GCC 构建上游 musl 参照版本，并以 Clang 21 源代码覆盖率插桩构建 Muesli。仅用于覆盖率的 Muesli 构建会链接匹配的 compiler-rt 21 profile runtime、运行相同的 musl ABI 黑盒测试，再通过 `llvm-profdata-21` 和 `llvm-cov-21` 生成 HTML 与 LCOV 报告。兼容测试脚本会使用上游 musl wrapper 编译一个仅用于覆盖率任务的 PIC 适配对象，将 compiler-rt 的 glibc fortify 格式化调用转发到 Muesli 的 `vfprintf` 和 `vsnprintf`；该对象不会进入普通架构构建。报告作为独立工作流产物上传并保留 14 天，不包含在架构包或 GitHub Release 资产中。手动运行时需填写已有 Release 的版本标签及是否为预发布版本；当前开发版默认选择预发布。上传成功后，工作流会将所选状态应用到该 Release，但不会创建 Release。任务通过表示该目标的测试程序实际运行成功；这不代表矩阵之外的架构或真实硬件也已验证。
 
 ## 变更与声明
 

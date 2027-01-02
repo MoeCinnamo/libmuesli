@@ -68,6 +68,16 @@ mkdir "$UPSTREAM_BUILD"
 mkdir -p "$UPSTREAM_PREFIX"
 cp -R "$UPSTREAM_ROOT$UPSTREAM_PREFIX/." "$UPSTREAM_PREFIX/"
 
+if test -n "${COVERAGE_OUTPUT:-}"; then
+	COVERAGE_SHIMS="$WORK/coverage-runtime-shims.o"
+	"$UPSTREAM_PREFIX/bin/musl-gcc" $TARGET_CFLAGS \
+		-D_POSIX_C_SOURCE=200809L -std=c11 -fno-stack-protector \
+		-fno-builtin -fPIC -c \
+		-o "$COVERAGE_SHIMS" \
+		"$ROOT/tests/compat/coverage_runtime_shims.c"
+	MUESLI_LIBCC="$MUESLI_LIBCC $COVERAGE_SHIMS"
+fi
+
 mkdir "$MUESLI_BUILD"
 (
 	cd "$MUESLI_BUILD"
