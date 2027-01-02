@@ -31,7 +31,10 @@ musl configure/Make build flow.
 Place white-box tests under the owning package's
 `internal/<module>/tests/` directory and name each C test `*.test.c`. Keep
 black-box tests under root `tests/<module>/`, with shell runners under
-`scripts/tests/`.
+`scripts/tests/`. Put architecture-specific implementations under the
+architecture subdirectory of their owning module (for example,
+`internal/core/i386/`) so the Makefile's architecture replacement rule selects
+them instead of compiling the generic implementation alongside them.
 
 Add a separate x86_64 GitHub Actions job that builds Muesli with GCC coverage
 instrumentation, runs the existing musl ABI compatibility test through the
@@ -43,7 +46,9 @@ packages and GitHub Release assets.
 
 Responsibility-based directories keep related implementation and private
 interfaces together while preserving the upstream build's wildcard source
-discovery. Dedicated test locations distinguish package-level white-box
+discovery. Architecture subdirectories under each module let the existing
+replacement rule pair an architecture implementation with its generic
+counterpart. Dedicated test locations distinguish package-level white-box
 checks from consumer-facing compatibility checks. Running the established
 musl-built program against an instrumented Muesli shared library provides
 coverage evidence for exercised runtime paths without creating a second test
