@@ -5,7 +5,7 @@
 #include "thread/pthread_impl.h"
 #include "core/libc.h"
 #include "sync/lock.h"
-#include "signal/ksigaction.h"
+#include <ksigaction.h>
 
 static int unmask_done;
 static unsigned long handler_set[_NSIG/(8*sizeof(long))];
