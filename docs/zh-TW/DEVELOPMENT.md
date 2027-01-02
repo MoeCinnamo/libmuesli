@@ -14,7 +14,7 @@
 
 `.github/workflows/ci.yml` 會在提取要求、推送至 `master` 及手動觸發時執行。它會在架構矩陣建置靜態與動態函式庫、執行 ABI 測試、為每個目標上傳暫存套件，再將整合後的架構套件與 `SHA256SUMS` 作為工作流程產物上傳，保留 14 天。MIPS 小端矩陣項目使用 Ubuntu 24.04，以提供所需的交叉編譯器。GitHub Actions 相依項目使用明確的完整版本標籤，不使用提交雜湊。推送 tag 不會觸發 CI。手動觸發時必須輸入與 `v<VERSION>` 相符且已存在的 GitHub Release 標籤；所有矩陣工作通過後，工作流程會將整合套件與校驗清單上傳至該 Release，不會建立 GitHub Release。Dependabot 每週檢查 GitHub Actions 引用。
 
-矩陣使用 QEMU 使用者模式；除 MIPS 小端在 Ubuntu 24.04 上執行外，其餘目標均使用 Ubuntu 26.04。另有獨立的 x86_64 工作使用 GCC 建置上游 musl 參照版本，並以 Clang 原始碼覆蓋率插樁建置 Muesli。僅供覆蓋率使用的 Muesli 建置會連結 Clang compiler-rt profile runtime、執行相同的 musl ABI 黑盒測試，再透過 `llvm-profdata` 和 `llvm-cov` 產生 HTML 與 LCOV 報告。報告會作為獨立工作流程產物上傳並保留 14 天，不包含在架構套件或 GitHub Release 資產中。手動執行時需填寫既有 Release 的版本標籤及是否為預發行版；目前開發版預設選擇預發行。上傳成功後，工作流程會將所選狀態套用至該 Release，但不會建立 Release。工作通過表示該目標的測試程式確實執行成功；不代表矩陣以外的架構或實體硬體也已驗證。
+矩陣使用 QEMU 使用者模式；除 MIPS 小端在 Ubuntu 24.04 上執行外，其餘目標均使用 Ubuntu 26.04。另有獨立的 x86_64 工作使用 GCC 建置上游 musl 參照版本，並以 Clang 21 原始碼覆蓋率插樁建置 Muesli。僅供覆蓋率使用的 Muesli 建置會連結相符的 compiler-rt 21 profile runtime、執行相同的 musl ABI 黑盒測試，再透過 `llvm-profdata-21` 和 `llvm-cov-21` 產生 HTML 與 LCOV 報告。報告會作為獨立工作流程產物上傳並保留 14 天，不包含在架構套件或 GitHub Release 資產中。手動執行時需填寫既有 Release 的版本標籤及是否為預發行版；目前開發版預設選擇預發行。上傳成功後，工作流程會將所選狀態套用至該 Release，但不會建立 Release。工作通過表示該目標的測試程式確實執行成功；不代表矩陣以外的架構或實體硬體也已驗證。
 
 ## 變更與聲明
 

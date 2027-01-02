@@ -206,13 +206,16 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y \
-            build-essential binutils clang llvm libclang-rt-dev \
+            build-essential binutils clang-21 llvm-21 libclang-rt-21-dev \
             curl gnupg qemu-user
 
       - name: Configure Clang profile runtime
         run: |
-          profile_runtime="$(clang --print-runtime-dir)/libclang_rt.profile-x86_64.a"
-          test -s "$profile_runtime"
+          profile_runtime="$(clang-21 --print-file-name=libclang_rt.profile-x86_64.a)"
+          if ! test -s "$profile_runtime"; then
+            printf 'Clang 21 profile runtime not found: %s\n' "$profile_runtime" >&2
+            exit 1
+          fi
           printf 'MUESLI_LIBCC=%s -lgcc -lgcc_eh\n' "$profile_runtime" \
             >> "$GITHUB_ENV"
 
@@ -225,8 +228,10 @@ jobs:
           TARGET_QEMU: qemu-x86_64
           TARGET_QEMU_CPU: ""
           TARGET_CFLAGS: ""
-          MUESLI_CC: clang
+          MUESLI_CC: clang-21
           MUESLI_CFLAGS: -O0 -fprofile-instr-generate -fcoverage-mapping
+          LLVM_PROFDATA: llvm-profdata-21
+          LLVM_COV: llvm-cov-21
           COVERAGE_OUTPUT: ${{ runner.temp }}/muesli-coverage
         run: sh scripts/tests/run-musl-compat.sh
 
