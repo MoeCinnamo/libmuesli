@@ -43,9 +43,10 @@ prerelease choice, which is applied to the existing release after its assets
 are uploaded; the input defaults to true for the current development version.
 
 An independent x86_64 job builds the upstream musl reference with GCC and
-Muesli with Clang source-based coverage instrumentation. The coverage-only
-Muesli build links Clang's compiler-rt profile runtime, runs the same musl ABI
-test, and uses `llvm-profdata` and `llvm-cov` to create HTML and LCOV reports.
+Muesli with Clang 21 source-based coverage instrumentation. The coverage-only
+Muesli build links the matching compiler-rt 21 profile runtime, runs the same
+musl ABI test, and uses `llvm-profdata-21` and `llvm-cov-21` to create HTML and
+LCOV reports.
 The separate workflow artifact is retained for 14 days and is not included in
 architecture packages or GitHub Release assets. Dependabot checks GitHub
 Actions references weekly.

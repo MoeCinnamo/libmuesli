@@ -8,6 +8,7 @@
 ## ADR-002: Internal package boundaries and coverage reporting
 
 Date: 2027-01-02
+Updated: 2027-02-19
 
 Status: Accepted
 
@@ -43,7 +44,10 @@ instrumented Muesli library, run the existing musl ABI compatibility test
 through the Muesli loader, and use `llvm-profdata` and `llvm-cov` to produce
 HTML and LCOV reports. Upload them as a workflow artifact with a 14-day
 retention period, separate from architecture packages and GitHub Release
-assets.
+assets. Pin this CI toolchain to Clang/LLVM 21 and compiler-rt 21. Resolve the
+x86_64 profile runtime with `clang-21 --print-file-name` and use
+`llvm-profdata-21` and `llvm-cov-21` so compiler, runtime, and report tools
+cannot drift independently with the runner's default LLVM version.
 
 ### Rationale
 
@@ -56,7 +60,10 @@ checks from consumer-facing compatibility checks. Running the established
 musl-built program against an instrumented Muesli shared library provides
 coverage evidence for exercised runtime paths without changing production
 build outputs. Clang's profile runtime avoids linking GCC's host `libgcov`
-into the freestanding libc.
+into the freestanding libc. Resolving the profile runtime through the
+versioned compiler driver avoids assuming its installation directory; using
+the matching report tools keeps coverage processing aligned with the
+instrumentation format emitted by the same Clang release.
 
 ### Alternatives
 

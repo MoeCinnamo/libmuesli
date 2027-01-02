@@ -13,6 +13,8 @@ TARGET_QEMU_CPU=${TARGET_QEMU_CPU:-}
 MUESLI_CC=${MUESLI_CC:-$TARGET_CC}
 MUESLI_LIBCC=${MUESLI_LIBCC:-}
 MUESLI_CFLAGS=${MUESLI_CFLAGS:-$TARGET_CFLAGS}
+LLVM_PROFDATA=${LLVM_PROFDATA:-llvm-profdata}
+LLVM_COV=${LLVM_COV:-llvm-cov}
 JOBS=${JOBS:-2}
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
 # Keep the ABI reference independent from the Muesli project version.
@@ -124,15 +126,15 @@ fi
 )
 
 if test -n "${COVERAGE_OUTPUT:-}"; then
-	llvm-profdata merge -sparse "$COVERAGE_OUTPUT"/muesli-*.profraw \
+	"$LLVM_PROFDATA" merge -sparse "$COVERAGE_OUTPUT"/muesli-*.profraw \
 		-o "$COVERAGE_OUTPUT/muesli.profdata"
-	llvm-cov show "$MUESLI_BUILD/build/libmuesli.so" \
+	"$LLVM_COV" show "$MUESLI_BUILD/build/libmuesli.so" \
 		--instr-profile="$COVERAGE_OUTPUT/muesli.profdata" \
 		--format=html --output-dir="$COVERAGE_OUTPUT/html"
-	llvm-cov export "$MUESLI_BUILD/build/libmuesli.so" \
+	"$LLVM_COV" export "$MUESLI_BUILD/build/libmuesli.so" \
 		--instr-profile="$COVERAGE_OUTPUT/muesli.profdata" \
 		--format=lcov > "$COVERAGE_OUTPUT/coverage.lcov"
-	llvm-cov report "$MUESLI_BUILD/build/libmuesli.so" \
+	"$LLVM_COV" report "$MUESLI_BUILD/build/libmuesli.so" \
 		--instr-profile="$COVERAGE_OUTPUT/muesli.profdata" \
 		> "$COVERAGE_OUTPUT/summary.txt"
 fi
